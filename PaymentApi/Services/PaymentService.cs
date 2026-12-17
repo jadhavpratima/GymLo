@@ -72,6 +72,7 @@ public sealed class PaymentService : IPaymentService
             case PaymentProvider.Razorpay:
                 gatewayPayment = await _razorpayService.CreateQrAsync(
                     request.AccountId.Trim(),
+                    request.AccountSecret,
                     request.OrderId.Trim(),
                     amountPaise,
                     cancellationToken);
@@ -86,6 +87,7 @@ public sealed class PaymentService : IPaymentService
             paymentId,
             request.Provider,
             request.AccountId.Trim(),
+            request.AccountSecret?.Trim(),
             request.OrderId.Trim(),
             amountPaise,
             gatewayPayment.ProviderReference,
@@ -160,6 +162,8 @@ public sealed class PaymentService : IPaymentService
                 await _razorpayService.GetCapturedPaymentAsync(
                     session.ProviderReference,
                     session.AmountPaise,
+                    session.AccountId,
+                    session.AccountSecret,
                     cancellationToken);
         }
 
@@ -181,6 +185,8 @@ public sealed class PaymentService : IPaymentService
             {
                 await _razorpayService.CloseQrAsync(
                     session.ProviderReference,
+                    session.AccountId,
+                    session.AccountSecret,
                     cancellationToken);
             }
 
@@ -232,6 +238,8 @@ public sealed class PaymentService : IPaymentService
                 await _razorpayService.GetCapturedPaymentAsync(
                     session.ProviderReference,
                     session.AmountPaise,
+                    session.AccountId,
+                    session.AccountSecret,
                     cancellationToken);
 
             if (!string.IsNullOrWhiteSpace(confirmedReference))
@@ -250,6 +258,8 @@ public sealed class PaymentService : IPaymentService
         {
             await _razorpayService.CloseQrAsync(
                 session.ProviderReference,
+                session.AccountId,
+                session.AccountSecret,
                 cancellationToken);
         }
 

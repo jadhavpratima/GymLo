@@ -370,6 +370,20 @@
                          Classes="field"
                          PlaceholderText="Enter PhonePe MID"/>
 
+                <TextBlock x:Name="RazorpaySecretLabel"
+                           Text="RAZORPAY KEY SECRET"
+                           FontSize="24" FontWeight="Bold"
+                           LetterSpacing="5"
+                           Foreground="#A3FF00"
+                           Margin="12,30,0,14"
+                           IsVisible="False"/>
+
+                <TextBox x:Name="RazorpaySecretTextBox"
+                         Classes="field"
+                         PasswordChar="*"
+                         PlaceholderText="Enter Razorpay Key Secret"
+                         IsVisible="False"/>
+
                 <!-- STATUS -->
                 <TextBlock x:Name="StatusText"
                            Text=""

@@ -14,6 +14,7 @@ namespace GymLo.Assets.Pages
         private bool _isSaving = false;
         private bool _isNumericMode = false;
         private bool _isCaps = true;
+        private TextBox? _activeTextBox;
         private readonly Button[] _letterButtons;
 
         private static readonly IBrush LimeBrush = Brush.Parse("#A3FF00");
@@ -32,7 +33,21 @@ namespace GymLo.Assets.Pages
 
             MidTextBox.AddHandler(InputElement.PointerPressedEvent, (_, _) => ShowKeypad(),
                 RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
-            MidTextBox.GotFocus += (_, _) => ShowKeypad();
+            MidTextBox.GotFocus += (_, _) =>
+            {
+                _activeTextBox = MidTextBox;
+                ShowKeypad();
+            };
+            RazorpaySecretTextBox.AddHandler(InputElement.PointerPressedEvent, (_, _) =>
+            {
+                _activeTextBox = RazorpaySecretTextBox;
+                ShowKeypad();
+            }, RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
+            RazorpaySecretTextBox.GotFocus += (_, _) =>
+            {
+                _activeTextBox = RazorpaySecretTextBox;
+                ShowKeypad();
+            };
 
             LoadSettings();
 
@@ -59,7 +74,7 @@ namespace GymLo.Assets.Pages
             {
                 KeypadUnhideButton.IsVisible = false;
             }
-            MidTextBox.Focus();
+            (_activeTextBox ?? MidTextBox).Focus();
         }
 
         private void KeypadHide_Click(object? sender, RoutedEventArgs e)
@@ -117,59 +132,62 @@ namespace GymLo.Assets.Pages
 
         private void InsertText(string text)
         {
-            string current = MidTextBox.Text ?? "";
-            int start = Math.Clamp(MidTextBox.SelectionStart, 0, current.Length);
-            int end = Math.Clamp(MidTextBox.SelectionEnd, 0, current.Length);
+            TextBox field = _activeTextBox ?? MidTextBox;
+            string current = field.Text ?? "";
+            int start = Math.Clamp(field.SelectionStart, 0, current.Length);
+            int end = Math.Clamp(field.SelectionEnd, 0, current.Length);
             if (start > end) { int t = start; start = end; end = t; }
 
             int len = end - start;
             if (len > 0)
             {
-                MidTextBox.Text = current.Remove(start, len).Insert(start, text);
-                MidTextBox.CaretIndex = start + text.Length;
-                MidTextBox.SelectionStart = MidTextBox.CaretIndex;
-                MidTextBox.SelectionEnd = MidTextBox.CaretIndex;
+                field.Text = current.Remove(start, len).Insert(start, text);
+                field.CaretIndex = start + text.Length;
+                field.SelectionStart = field.CaretIndex;
+                field.SelectionEnd = field.CaretIndex;
             }
             else
             {
-                int caret = Math.Clamp(MidTextBox.CaretIndex, 0, current.Length);
-                MidTextBox.Text = current.Insert(caret, text);
-                MidTextBox.CaretIndex = caret + text.Length;
+                int caret = Math.Clamp(field.CaretIndex, 0, current.Length);
+                field.Text = current.Insert(caret, text);
+                field.CaretIndex = caret + text.Length;
             }
         }
 
         private void DeleteText()
         {
-            string current = MidTextBox.Text ?? "";
+            TextBox field = _activeTextBox ?? MidTextBox;
+            string current = field.Text ?? "";
             if (current.Length == 0) return;
 
-            int start = Math.Clamp(MidTextBox.SelectionStart, 0, current.Length);
-            int end = Math.Clamp(MidTextBox.SelectionEnd, 0, current.Length);
+            int start = Math.Clamp(field.SelectionStart, 0, current.Length);
+            int end = Math.Clamp(field.SelectionEnd, 0, current.Length);
             if (start > end) { int t = start; start = end; end = t; }
 
             int len = end - start;
             if (len > 0)
             {
-                MidTextBox.Text = current.Remove(start, len);
-                MidTextBox.CaretIndex = start;
-                MidTextBox.SelectionStart = start;
-                MidTextBox.SelectionEnd = start;
+                field.Text = current.Remove(start, len);
+                field.CaretIndex = start;
+                field.SelectionStart = start;
+                field.SelectionEnd = start;
             }
             else
             {
-                int caret = Math.Clamp(MidTextBox.CaretIndex, 0, current.Length);
+                int caret = Math.Clamp(field.CaretIndex, 0, current.Length);
                 if (caret > 0)
                 {
-                    MidTextBox.Text = current.Remove(caret - 1, 1);
-                    MidTextBox.CaretIndex = caret - 1;
+                    field.Text = current.Remove(caret - 1, 1);
+                    field.CaretIndex = caret - 1;
                 }
             }
         }
 
         private void ClearText()
         {
-            MidTextBox.Text = "";
-            MidTextBox.CaretIndex = 0;
+            TextBox field = _activeTextBox ?? MidTextBox;
+            field.Text = "";
+            field.CaretIndex = 0;
         }
 
         private void KeypadDigit_Click(object? sender, RoutedEventArgs e)
@@ -219,7 +237,12 @@ namespace GymLo.Assets.Pages
                     : 0;
 
             MidTextBox.Text =
-                Drinks.MerchantId ?? "";
+                Drinks.PaymentProvider == "Razorpay"
+                    ? Drinks.RazorpayKeyId
+                    : Drinks.MerchantId ?? "";
+
+            RazorpaySecretTextBox.Text =
+                Drinks.RazorpayKeySecret;
 
             UpdateProviderLabel();
 
@@ -245,6 +268,22 @@ namespace GymLo.Assets.Pages
                 razorpay
                     ? "Enter Razorpay Key ID"
                     : "Enter PhonePe MID";
+
+            RazorpaySecretLabel.IsVisible = razorpay;
+            RazorpaySecretTextBox.IsVisible = razorpay;
+
+            if (razorpay)
+            {
+                MidTextBox.Text =
+                    Drinks.RazorpayKeyId;
+                RazorpaySecretTextBox.Text =
+                    Drinks.RazorpayKeySecret;
+            }
+            else
+            {
+                MidTextBox.Text =
+                    Drinks.MerchantId;
+            }
         }
 
 
@@ -354,13 +393,44 @@ namespace GymLo.Assets.Pages
                     ? "Razorpay"
                     : "PhonePe";
 
+            string razorpayKeyId =
+                RazorpaySecretTextBox.IsVisible
+                    ? MidTextBox.Text?.Trim() ?? ""
+                    : "";
+
+            string razorpayKeySecret =
+                RazorpaySecretTextBox.IsVisible
+                    ? RazorpaySecretTextBox.Text?.Trim() ?? ""
+                    : "";
+
+            if (provider == "Razorpay" &&
+                (string.IsNullOrWhiteSpace(razorpayKeyId) ||
+                 string.IsNullOrWhiteSpace(razorpayKeySecret)))
+            {
+                StatusText.Text =
+                    "RAZORPAY KEY ID AND KEY SECRET ARE REQUIRED";
+                StatusText.Foreground =
+                    new SolidColorBrush(
+                        Color.Parse("#C62828"));
+                _isSaving = false;
+                return;
+            }
+
             bool saved =
-                Drinks.SetPaymentSettings(provider, mid);
+                Drinks.SetPaymentSettings(
+                    provider,
+                    provider == "Razorpay" ? razorpayKeyId : mid,
+                    razorpayKeyId,
+                    razorpayKeySecret);
 
             if (saved)
             {
                 MidTextBox.Text =
-                    Drinks.MerchantId;
+                    provider == "Razorpay"
+                        ? Drinks.RazorpayKeyId
+                        : Drinks.MerchantId;
+                RazorpaySecretTextBox.Text =
+                    Drinks.RazorpayKeySecret;
 
                 StatusText.Text =
                     "SAVED";

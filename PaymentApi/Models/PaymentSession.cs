@@ -6,6 +6,7 @@ public sealed record PaymentSession(
     string PaymentId,
     PaymentProvider Provider,
     string AccountId,
+    string? AccountSecret,
     string OrderId,
     long AmountPaise,
     string ProviderReference,

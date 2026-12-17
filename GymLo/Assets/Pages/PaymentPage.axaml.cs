@@ -298,7 +298,9 @@ namespace GymLo.Assets.Pages
                 Drinks.PaymentProvider;
 
             _merchantId =
-                Drinks.MerchantId?.Trim() ?? "";
+                Drinks.PaymentProvider == "Razorpay"
+                    ? Drinks.RazorpayKeyId
+                    : Drinks.MerchantId?.Trim() ?? "";
 
             if (string.IsNullOrWhiteSpace(
                     _merchantId))
@@ -355,7 +357,10 @@ namespace GymLo.Assets.Pages
                         _provider,
                         _merchantId,
                         orderId,
-                        amount);
+                        amount,
+                        Drinks.PaymentProvider == "Razorpay"
+                            ? Drinks.RazorpayKeySecret
+                            : null);
 
                 _transactionId = result.PaymentId;
 

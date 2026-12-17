@@ -19,6 +19,10 @@ public sealed record CreatePaymentRequest
     [Required, StringLength(100)]
     public required string AccountId { get; init; }
 
+    /// <summary>Optional Razorpay Key Secret configured for this kiosk. Not exposed in responses.</summary>
+    [StringLength(500)]
+    public string? AccountSecret { get; init; }
+
     /// <summary>The kiosk's unique order reference.</summary>
     [Required, StringLength(100)]
     public required string OrderId { get; init; }

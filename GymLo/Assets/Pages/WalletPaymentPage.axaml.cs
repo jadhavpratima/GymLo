@@ -462,7 +462,9 @@ namespace GymLo.Assets.Pages
             QrCountdownText.Foreground = GreenText;
 
             _provider = Drinks.PaymentProvider;
-            _accountId = Drinks.MerchantId?.Trim() ?? "";
+            _accountId = _provider == "Razorpay"
+                ? Drinks.RazorpayKeyId
+                : Drinks.MerchantId?.Trim() ?? "";
             if (string.IsNullOrWhiteSpace(_accountId))
             {
                 await FailTopUpAsync(session, "Payment account ID is not configured.");
@@ -475,7 +477,10 @@ namespace GymLo.Assets.Pages
                     _provider,
                     _accountId,
                     "wallet-" + Guid.NewGuid().ToString("N"),
-                    amount);
+                    amount,
+                    _provider == "Razorpay"
+                        ? Drinks.RazorpayKeySecret
+                        : null);
 
                 if (session != _topUpSession)
                 {

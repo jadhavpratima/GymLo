@@ -21,11 +21,12 @@ public sealed class RazorpayService : IRazorpayService
 
     public async Task<GatewayPayment> CreateQrAsync(
         string keyId,
+        string? keySecret,
         string orderId,
         long amountPaise,
         CancellationToken cancellationToken)
     {
-        string secret = GetSecret(keyId);
+        string secret = ResolveSecret(keyId, keySecret);
         long closeBy = DateTimeOffset.UtcNow.AddMinutes(15).ToUnixTimeSeconds();
 
         var requestBody = new
@@ -97,10 +98,11 @@ public sealed class RazorpayService : IRazorpayService
     public async Task<string?> GetCapturedPaymentAsync(
         string qrCodeId,
         long expectedAmountPaise,
+        string keyId,
+        string? keySecret,
         CancellationToken cancellationToken)
     {
-        string keyId = _configuration["Razorpay:KeyId"]?.Trim() ?? "";
-        string secret = GetSecret(keyId);
+        string secret = ResolveSecret(keyId, keySecret);
         string url = $"{ApiRoot}/{Uri.EscapeDataString(qrCodeId)}/payments?count=100";
 
         using HttpRequestMessage request =
@@ -136,10 +138,11 @@ public sealed class RazorpayService : IRazorpayService
 
     public async Task CloseQrAsync(
         string qrCodeId,
+        string keyId,
+        string? keySecret,
         CancellationToken cancellationToken)
     {
-        string keyId = _configuration["Razorpay:KeyId"]?.Trim() ?? "";
-        string secret = GetSecret(keyId);
+        string secret = ResolveSecret(keyId, keySecret);
         string url = $"{ApiRoot}/{Uri.EscapeDataString(qrCodeId)}/close";
 
         using HttpRequestMessage request =
@@ -154,30 +157,39 @@ public sealed class RazorpayService : IRazorpayService
         }
     }
 
-    private string GetSecret(string requestedKeyId)
+    private string ResolveSecret(string requestedKeyId, string? requestedKeySecret)
     {
-        string configuredKeyId =
-            _configuration["Razorpay:KeyId"]?.Trim() ?? "";
-        string secret =
-            _configuration["Razorpay:KeySecret"]?.Trim() ?? "";
+        string keyId = requestedKeyId.Trim();
+        string keySecret = requestedKeySecret?.Trim() ?? "";
 
-        if (string.IsNullOrWhiteSpace(configuredKeyId) ||
-            string.IsNullOrWhiteSpace(secret))
+        if (string.IsNullOrWhiteSpace(keyId))
         {
             throw new PaymentConfigurationException(
-                "Razorpay credentials are not configured on the Pi.");
+                "Razorpay Key ID is not configured.");
         }
 
-        if (!string.Equals(
-                requestedKeyId.Trim(),
-                configuredKeyId,
-                StringComparison.Ordinal))
+        if (string.IsNullOrWhiteSpace(keySecret))
         {
-            throw new PaymentConfigurationException(
-                "The Razorpay Key ID does not match the key configured on the Pi.");
+            string configuredKeyId =
+                _configuration["Razorpay:KeyId"]?.Trim() ?? "";
+            keySecret =
+                _configuration["Razorpay:KeySecret"]?.Trim() ?? "";
+
+            if (string.IsNullOrWhiteSpace(configuredKeyId) ||
+                string.IsNullOrWhiteSpace(keySecret))
+            {
+                throw new PaymentConfigurationException(
+                    "Razorpay credentials are not configured on the Pi.");
+            }
+
+            if (!string.Equals(keyId, configuredKeyId, StringComparison.Ordinal))
+            {
+                throw new PaymentConfigurationException(
+                    "The Razorpay Key ID does not match the key configured on the Pi.");
+            }
         }
 
-        return secret;
+        return keySecret;
     }
 
     private static HttpRequestMessage CreateRequest(

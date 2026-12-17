@@ -38,6 +38,7 @@ public sealed class PaymentApiClient : IDisposable
         string accountId,
         string orderId,
         decimal amount,
+        string? accountSecret = null,
         CancellationToken cancellationToken = default)
     {
         using HttpResponseMessage response =
@@ -48,7 +49,8 @@ public sealed class PaymentApiClient : IDisposable
                     provider,
                     accountId,
                     orderId,
-                    amount
+                    amount,
+                    accountSecret
                 },
                 cancellationToken);
 

@@ -718,6 +718,8 @@ public class DrinksSaveFile
 
     public bool PaymentEnabled { get; set; } = true;
     public string MerchantId { get; set; } = "";
+    public string RazorpayKeyId { get; set; } = "";
+    public string RazorpayKeySecret { get; set; } = "";
     public string PaymentProvider { get; set; } = "PhonePe";
 
     public bool MilkEnabled { get; set; } = true;
@@ -999,6 +1001,12 @@ public static class Drinks
 
     public static string MerchantId => _savedData.MerchantId ?? "";
 
+    public static string RazorpayKeyId =>
+        _savedData.RazorpayKeyId?.Trim() ?? "";
+
+    public static string RazorpayKeySecret =>
+        _savedData.RazorpayKeySecret?.Trim() ?? "";
+
     public static string PaymentProvider =>
         string.Equals(
             _savedData.PaymentProvider,
@@ -1073,6 +1081,8 @@ public static class Drinks
             }
 
             _savedData.MerchantId ??= "";
+            _savedData.RazorpayKeyId ??= "";
+            _savedData.RazorpayKeySecret ??= "";
             _savedData.PaymentProvider ??= "PhonePe";
             _savedData.MachineId ??= "";
             _savedData.MachineName ??= "";
@@ -1421,6 +1431,19 @@ public static class Drinks
         string? paymentProvider,
         string? accountId)
     {
+        return SetPaymentSettings(
+            paymentProvider,
+            accountId,
+            paymentProvider == "Razorpay" ? accountId : null,
+            null);
+    }
+
+    public static bool SetPaymentSettings(
+        string? paymentProvider,
+        string? accountId,
+        string? razorpayKeyId,
+        string? razorpayKeySecret)
+    {
         string normalizedProvider =
             string.Equals(
                 paymentProvider,
@@ -1439,15 +1462,25 @@ public static class Drinks
 
         string previousProvider = _savedData.PaymentProvider ?? "PhonePe";
         string previousAccountId = _savedData.MerchantId ?? "";
+        string previousRazorpayKeyId = _savedData.RazorpayKeyId ?? "";
+        string previousRazorpayKeySecret = _savedData.RazorpayKeySecret ?? "";
 
         _savedData.PaymentProvider = normalizedProvider;
         _savedData.MerchantId = accountId?.Trim() ?? "";
+
+        if (normalizedProvider == "Razorpay")
+        {
+            _savedData.RazorpayKeyId = razorpayKeyId?.Trim() ?? "";
+            _savedData.RazorpayKeySecret = razorpayKeySecret?.Trim() ?? "";
+        }
 
         if (SaveJson())
             return true;
 
         _savedData.PaymentProvider = previousProvider;
         _savedData.MerchantId = previousAccountId;
+        _savedData.RazorpayKeyId = previousRazorpayKeyId;
+        _savedData.RazorpayKeySecret = previousRazorpayKeySecret;
         return false;
     }
 
