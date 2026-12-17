@@ -1,0 +1,162 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GymLo.MainWindow"
+        Title="GYMLO"
+        Width="1080"
+        Height="1920"
+        WindowStartupLocation="CenterScreen"
+        WindowState="FullScreen"
+        Background="Black">
+
+    <Grid Background="Black">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="1080" Height="1920">
+                <ContentControl
+                    x:Name="PageContent"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+                <!-- GLOBAL DOOR INTERLOCK WARNING OVERLAY (auto-closes only when B14 is received) -->
+                <Border x:Name="DoorWarningOverlay"
+                        IsVisible="False"
+                        IsHitTestVisible="True"
+                        Background="#EE050505">
+                    <Viewbox Stretch="Fill">
+                        <Grid Width="1080" Height="1920">
+                    <!-- HEADER -->
+                    <StackPanel VerticalAlignment="Top" Margin="60,65,60,0" Spacing="16">
+                        <TextBlock FontFamily="Cascadia Mono"
+                                   FontSize="54"
+                                   FontWeight="Black"
+                                   LetterSpacing="3">
+                            <Run Text="GYMLO" Foreground="White"/>
+                        </TextBlock>
+
+                        <TextBlock Text="SYSTEM WARNING  •  DOOR INTERLOCK"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   LetterSpacing="3"
+                                   Foreground="#FF4D4D"/>
+
+                        <Border Height="3"
+                                Background="#A3FF00"
+                                CornerRadius="2"/>
+                    </StackPanel>
+
+                    <!-- CENTER ALERT CARD -->
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Width="860"
+                                Spacing="36">
+
+                        <!-- STATUS BANNER -->
+                        <Border Height="90"
+                                Background="#B31A0505"
+                                BorderBrush="#FF4D4D"
+                                BorderThickness="2"
+                                CornerRadius="16"
+                                BoxShadow="0 0 25 0 #44FF4D4D">
+                            <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center" Margin="28,0">
+                                <Border Grid.Column="0" Width="6" Height="54" Background="#FF4D4D" CornerRadius="3"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="MACHINE DOOR NOT LOCKED"
+                                           FontFamily="Cascadia Mono"
+                                           FontSize="26"
+                                           FontWeight="Black"
+                                           LetterSpacing="4"
+                                           Foreground="#FF4D4D"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                <Border Grid.Column="2" Width="6" Height="54" Background="#FF4D4D" CornerRadius="3"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- MAIN WARNING DETAILS -->
+                        <Border Background="#CC121212"
+                                BorderBrush="#FF4D4D"
+                                BorderThickness="2"
+                                CornerRadius="22"
+                                Padding="48,56"
+                                BoxShadow="0 0 40 0 #33FF4D4D">
+                            <StackPanel Spacing="28" HorizontalAlignment="Center">
+                                <Border Width="110"
+                                        Height="110"
+                                        CornerRadius="55"
+                                        Background="#22FF4D4D"
+                                        BorderBrush="#FF4D4D"
+                                        BorderThickness="3"
+                                        HorizontalAlignment="Center"
+                                        BoxShadow="0 0 30 0 #33FF4D4D">
+                                    <TextBlock Text="!"
+                                               FontFamily="Cascadia Mono"
+                                               FontSize="64"
+                                               FontWeight="Black"
+                                               Foreground="#FF4D4D"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+
+                                <TextBlock Text="DOOR IS OPEN OR UNLOCKED"
+                                           FontFamily="Cascadia Mono"
+                                           FontSize="34"
+                                           FontWeight="Black"
+                                           LetterSpacing="2"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"/>
+
+                                <Border Width="80"
+                                        Height="4"
+                                        Background="#FF4D4D"
+                                        CornerRadius="2"
+                                        HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Please close and lock the machine door securely. This warning will close automatically once the closed door status is received."
+                                           FontFamily="Cascadia Mono"
+                                           FontSize="22"
+                                           FontWeight="SemiBold"
+                                           Foreground="#CCCCCC"
+                                           TextWrapping="Wrap"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center"
+                                           MaxWidth="740"/>
+
+                               
+
+                                <Border Background="#26FA5B02"
+                                        BorderBrush="#FFA033"
+                                        BorderThickness="2"
+                                        CornerRadius="18"
+                                        Padding="48,22"
+                                        MinWidth="520"
+                                        HorizontalAlignment="Center"
+                                        BoxShadow="0 0 30 0 #44FA5B02">
+                                    <TextBlock x:Name="CloseDoorText"
+                                               Text="CLOSE THE DOOR!"
+                                               FontFamily="Cascadia Mono"
+                                               FontSize="28"
+                                               FontWeight="Black"
+                                               LetterSpacing="3"
+                                               Foreground="#FFA033"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               RenderTransformOrigin="0.5,0.5">
+                                        <TextBlock.RenderTransform>
+                                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        </TextBlock.RenderTransform>
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                        </Grid>
+                    </Viewbox>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+
+</Window>

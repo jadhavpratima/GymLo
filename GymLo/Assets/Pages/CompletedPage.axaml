@@ -1,0 +1,148 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="GymLo.Assets.Pages.CompletedPage"
+    Background="#000000">
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920">
+
+            <Border Grid.RowSpan="3" Background="#080A08" IsHitTestVisible="False"/>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 GYMLO bar -->
+                <RowDefinition Height="*"/>      <!-- 1 completed content -->
+                <RowDefinition Height="Auto"/>   <!-- 2 bottom bar -->
+            </Grid.RowDefinitions>
+
+            <!-- ================================================= -->
+            <!-- 0. HEADER BAR                                     -->
+            <!-- ================================================= -->
+
+            <Border Grid.Row="0" Height="150" Background="Transparent">
+                <Grid ColumnDefinitions="*,Auto" Margin="60,0,60,0">
+
+                    <!-- Logo is already present on the background image; kept for code-behind bindings -->
+                    <Panel VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False">
+                        <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                        <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                            <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                       FontWeight="Black" Foreground="#FFFFFF"/>
+                            <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                       FontWeight="Black" Foreground="#A3FF00"/>
+                        </StackPanel>
+                    </Panel>
+
+                    <!-- ORDER COMPLETE BADGE (Top Right) -->
+                    <Border Grid.Column="1"
+                            Background="#CC1E3320"
+                            BorderBrush="#A3FF00" BorderThickness="2"
+                            CornerRadius="30" Padding="26,12"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="ORDER COMPLETE"
+                                   FontSize="22" FontWeight="Bold" LetterSpacing="4"
+                                   Foreground="#A3FF00"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- 1. COMPLETED CONTENT                              -->
+            <!-- ================================================= -->
+
+            <Grid Grid.Row="1">
+                <!-- DELIVERED STATUS & ORDER ID AT BOTTOM -->
+                <StackPanel VerticalAlignment="Bottom"
+                            Margin="0,0,0,36"
+                            HorizontalAlignment="Center"
+                            Spacing="12">
+                    <Border x:Name="DeliveredPanel"
+                            HorizontalAlignment="Center"
+                            Background="#A3FF00"
+                            BorderBrush="#A3FF00" BorderThickness="2"
+                            CornerRadius="50"
+                            Padding="50,18"
+                            Opacity="0"
+                            BoxShadow="0 8 24 0 #40000000">
+                        <TextBlock x:Name="DeliveredText"
+                                   Text="✓  ORDER DELIVERED"
+                                   FontFamily="Arial Black, Arial"
+                                   FontSize="34" FontWeight="Black" LetterSpacing="2"
+                                   Foreground="#080A08"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock x:Name="OrderIdText"
+                               Text=""
+                               FontSize="24" FontWeight="Bold" LetterSpacing="4"
+                               Foreground="#080A08"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Opacity="0"/>
+                </StackPanel>
+
+                <!-- Hidden bindings required by CompletedPage.axaml.cs animation sequence -->
+                <Border x:Name="DrinkPanel" IsVisible="False" Opacity="0" IsHitTestVisible="False">
+                    <Image x:Name="DrinkImage"/>
+                </Border>
+                <TextBlock x:Name="EnjoyText" IsVisible="False" Opacity="0" IsHitTestVisible="False"/>
+                <TextBlock x:Name="DrinkText" IsVisible="False" Opacity="0" IsHitTestVisible="False"/>
+                <TextBlock x:Name="ThankYouText" IsVisible="False" Opacity="0" IsHitTestVisible="False"/>
+            </Grid>
+
+
+            <!-- ================================================= -->
+            <!-- 2. BOTTOM BAR (home message)                      -->
+            <!-- ================================================= -->
+
+            <Border x:Name="HomePanel"
+                    Grid.Row="2"
+                    Background="#CC0F1A10"
+                    CornerRadius="30,30,0,0"
+                    Padding="60,30,60,40"
+                    Opacity="0">
+                <StackPanel Spacing="20">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Text="THANK YOU"
+                                       FontSize="20" FontWeight="Bold" LetterSpacing="4"
+                                       Foreground="#A3FF00"/>
+                            <TextBlock Text="SEE YOU AGAIN"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="48" FontWeight="Black"
+                                       Foreground="White"/>
+                            <TextBlock Text="Returning to home…"
+                                       FontSize="22"
+                                       Foreground="#D6DDD0"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Width="110" Height="110"
+                                CornerRadius="55"
+                                Background="#A3FF00"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="⌂"
+                                       FontSize="58" FontWeight="Bold"
+                                       Foreground="#080A08"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Margin="0,-4,0,0"/>
+                        </Border>
+                    </Grid>
+
+                    <Border Height="2" Background="#2A4A32"/>
+
+                    <TextBlock Text="GYMLO  |  AUTOMATED DRINK SYSTEM"
+                               FontSize="16" FontWeight="Bold" LetterSpacing="3"
+                               Foreground="#B8C2B0"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Viewbox>
+
+</UserControl>

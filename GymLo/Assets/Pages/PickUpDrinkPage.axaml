@@ -1,0 +1,202 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="GymLo.Assets.Pages.PickUpDrinkPage"
+    Background="#000000">
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 GYMLO bar -->
+                <RowDefinition Height="*"/>      <!-- 1 pickup content -->
+                <RowDefinition Height="Auto"/>   <!-- 2 bottom bar -->
+            </Grid.RowDefinitions>
+
+            <!-- ================================================= -->
+            <!-- 0. HEADER BAR                                     -->
+            <!-- ================================================= -->
+
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Grid ColumnDefinitions="*,Auto" Margin="60,0,60,0">
+
+                    <Panel VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                        <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                            <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                       FontWeight="Black" Foreground="#FFFFFF"/>
+                            <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                       FontWeight="Black" Foreground="#A3FF00"/>
+                        </StackPanel>
+                    </Panel>
+
+                    <Border Grid.Column="1"
+                            Background="#1E3320"
+                            BorderBrush="#A3FF00" BorderThickness="2"
+                            CornerRadius="30" Padding="26,12"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="ORDER COMPLETE"
+                                   FontSize="22" FontWeight="Bold" LetterSpacing="4"
+                                   Foreground="#A3FF00"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- 1. PICKUP CONTENT                                 -->
+            <!-- ================================================= -->
+
+            <StackPanel Grid.Row="1"
+                        Width="960"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="30">
+
+                <!-- READY STATUS -->
+                <TextBlock x:Name="ReadyLabel"
+                           Text="YOUR DRINK IS READY"
+                           FontSize="28" FontWeight="Bold" LetterSpacing="6"
+                           Foreground="#A3FF00"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Opacity="0"/>
+
+                <!-- MAIN TITLE -->
+                <TextBlock x:Name="PickUpText"
+                           Text="PICK UP YOUR DRINK"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="80" FontWeight="Black"
+                           Foreground="#080A08"
+                           TextAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Opacity="0"/>
+
+                <TextBlock x:Name="PickUpSubText"
+                           Text="Please collect your drink from the outlet below."
+                           FontSize="30"
+                           Foreground="#B8C2B0"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Opacity="0"/>
+
+                <!-- DRINK CARD (breathing animation) -->
+                <Border x:Name="CupAnimation"
+                        Width="760"
+                        Margin="0,20,0,0"
+                        HorizontalAlignment="Center"
+                        Background="#1B2815"
+                        BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="40"
+                        Padding="40"
+                        RenderTransformOrigin="0.5,0.5"
+                        Opacity="0">
+
+                    <Border.RenderTransform>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </Border.RenderTransform>
+
+                    <StackPanel Spacing="26">
+
+                        <TextBlock Text="YOUR DRINK"
+                                   FontSize="22" FontWeight="Bold" LetterSpacing="4"
+                                   Foreground="#A3FF00"
+                                   HorizontalAlignment="Center"/>
+
+                        <!-- white picture box, same look as the product picture on AddOnsPage -->
+                        <Border Width="520" Height="640"
+                                Background="White"
+                                CornerRadius="24"
+                                BoxShadow="0 16 34 0 #26000000"
+                                ClipToBounds="True"
+                                HorizontalAlignment="Center">
+                            <Image x:Name="DrinkImage"
+                                   Stretch="Uniform"
+                                   Margin="30"/>
+                        </Border>
+
+                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                            <TextBlock x:Name="DrinkNameText"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="40" FontWeight="Black"
+                                       Foreground="#F2F5EF"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"
+                                       IsVisible="False"/>
+                            <TextBlock Text="Freshly mixed for you"
+                                       FontSize="26"
+                                       Foreground="#B8C2B0"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- PICKUP STATUS -->
+                <Border x:Name="PickupStatusText"
+                        HorizontalAlignment="Center"
+                        Background="#172216"
+                        BorderBrush="#A3FF00" BorderThickness="3"
+                        CornerRadius="36"
+                        Padding="36,16"
+                        Opacity="0">
+                    <TextBlock Text="✓  READY FOR PICKUP"
+                               FontSize="28" FontWeight="Bold" LetterSpacing="4"
+                               Foreground="#A3FF00"/>
+                </Border>
+
+            </StackPanel>
+
+
+            <!-- ================================================= -->
+            <!-- 2. BOTTOM BAR (information panel)                 -->
+            <!-- ================================================= -->
+
+            <Border x:Name="InfoPanel"
+                    Grid.Row="2"
+                    Background="#0F1A10"
+                    Padding="60,40,60,64"
+                    Opacity="0">
+                <StackPanel Spacing="30">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel VerticalAlignment="Center" Spacing="6">
+                            <TextBlock Text="THANK YOU"
+                                       FontSize="22" FontWeight="Bold" LetterSpacing="4"
+                                       Foreground="#A3FF00"/>
+                            <TextBlock Text="ENJOY YOUR SHAKE"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="60" FontWeight="Black"
+                                       Foreground="White"/>
+                            <TextBlock Text="Please take your drink before leaving."
+                                       FontSize="26"
+                                       Foreground="#D6DDD0"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Width="140" Height="140"
+                                CornerRadius="70"
+                                Background="#A3FF00"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="✓"
+                                       FontSize="72" FontWeight="Bold"
+                                       Foreground="#080A08"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Margin="0,-6,0,0"/>
+                        </Border>
+                    </Grid>
+
+                    <Border Height="2" Background="#2A4A32"/>
+
+                    <TextBlock Text="GYMLO  |  AUTOMATED DRINK SYSTEM"
+                               FontSize="18" FontWeight="Bold" LetterSpacing="3"
+                               Foreground="#B8C2B0"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Viewbox>
+
+</UserControl>

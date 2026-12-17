@@ -1,0 +1,279 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GymLo.Assets.Pages.DrinkPage"
+             Background="#000000">
+
+    <!-- Drink preparation screen (as in the reference photo).
+         The cup is STILL: it does not move, shake or fill. Progress is shown by the
+         5 steps and the seconds counter only. -->
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 GYMLO bar -->
+                <RowDefinition Height="Auto"/>   <!-- 1 title -->
+                <RowDefinition Height="*"/>      <!-- 2 cup -->
+                <RowDefinition Height="Auto"/>   <!-- 3 steps -->
+                <RowDefinition Height="Auto"/>   <!-- 4 seconds box -->
+                <RowDefinition Height="Auto"/>   <!-- 5 footer line -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. Dark header bar with the GYMLO logo -->
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Panel Margin="60,0,60,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                    <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                        <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#FFFFFF"/>
+                        <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#A3FF00"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- 1. Title -->
+            <StackPanel Grid.Row="1" Margin="60,80,60,0">
+                <TextBlock x:Name="KickerText"
+                           Text="PREPARING YOUR"
+                           FontSize="30" FontWeight="Bold"
+                           LetterSpacing="9"
+                           Foreground="#A3FF00"
+                           Margin="0,0,0,18"/>
+
+                <!-- Flavour name: shrinks to fit when it is long ("FRENCH VANILLA CREME") -->
+                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                    <TextBlock x:Name="FlavourText"
+                               Text="RICH CHOCOLATE"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="104" FontWeight="Black"
+                               Foreground="#F2F5EF"/>
+                </Viewbox>
+
+                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                         Margin="0,-10,0,0">
+                    <TextBlock x:Name="ProductLineText"
+                               Text="PROTEIN SHAKE."
+                               FontFamily="Arial Black, Arial"
+                               FontSize="104" FontWeight="Black">
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Offset="0" Color="#3F9A1C"/>
+                                <GradientStop Offset="1" Color="#7CC63A"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </Viewbox>
+
+                <TextBlock x:Name="SubtitleText"
+                           Text="Freshly blended for the perfect taste and nutrition."
+                           FontSize="38"
+                           Foreground="#B8C2B0"
+                           TextWrapping="Wrap"
+                           Margin="0,22,0,0"/>
+
+                <!-- ORDER ID + DRINK (order ID = "-" until the server sends one) -->
+                <Border Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="28" Padding="34,22" Margin="0,34,0,0">
+                    <Grid ColumnDefinitions="Auto,2,*">
+                        <StackPanel Grid.Column="0" Spacing="6" Margin="0,0,34,0"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="ORDER ID"
+                                       FontSize="20" FontWeight="Bold" LetterSpacing="4"
+                                       Foreground="#A3FF00"/>
+                            <TextBlock x:Name="OrderIdText"
+                                       Text="-"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="34" FontWeight="Black"
+                                       Foreground="#F2F5EF"/>
+                        </StackPanel>
+
+                        <Border Grid.Column="1" Background="#35442A" Margin="0,4,0,4"/>
+
+                        <StackPanel Grid.Column="2" Spacing="6" Margin="34,0,0,0"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="DRINK"
+                                       FontSize="20" FontWeight="Bold" LetterSpacing="4"
+                                       Foreground="#A3FF00"/>
+                            <TextBlock x:Name="DrinkNameText"
+                                       Text="-"
+                                       FontSize="34" FontWeight="Bold"
+                                       Foreground="#F2F5EF"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
+            <!-- 2. The cup (still image). Shrinks a little if the screen is short. -->
+            <Viewbox Grid.Row="2"
+                     Stretch="Uniform" StretchDirection="DownOnly"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Margin="0,30,0,30">
+                <Grid Width="720" Height="720">
+
+                    <!-- Soft green circle behind the cup -->
+                    <Ellipse Width="660" Height="660"
+                             HorizontalAlignment="Center" VerticalAlignment="Center"
+                             Margin="0,40,0,0">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Offset="0" Color="#DDF2CC"/>
+                                <GradientStop Offset="0.75" Color="#E6F5DA"/>
+                                <GradientStop Offset="1" Color="#00E6F5DA"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <!-- Optional real cup photo: Assets/Image/PrepCup.png (loaded in code).
+                         When it exists it replaces the drawn cup below. -->
+                    <Image x:Name="CupPhoto" Stretch="Uniform" IsVisible="False"
+                           Width="520" Height="680"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                    <!-- Drawn cup (460 x 640) -->
+                    <Canvas x:Name="DrawnCup" Width="460" Height="660"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <!-- Shadow under the cup -->
+                        <Ellipse Width="380" Height="34" Canvas.Left="40" Canvas.Top="606">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush>
+                                    <GradientStop Offset="0" Color="#40000000"/>
+                                    <GradientStop Offset="1" Color="#00000000"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+
+                        <!-- Clear glass body -->
+                        <Path Data="M 30,20 L 430,20 L 380,600 L 80,600 Z" Fill="#40FFFFFF"/>
+
+                        <!-- Liquid with a soft wavy top (colour set in code per flavour) -->
+                        <Path x:Name="LiquidPath"
+                              Data="M 46,140 Q 98,124 150,138 T 250,136 T 350,138 Q 386,146 414,136 L 376,560 L 84,560 Z"
+                              Fill="#6A3A25"/>
+
+                        <!-- Darker band just under the wavy top (foam line) -->
+                        <Path x:Name="LiquidTopPath"
+                              Data="M 46,140 Q 98,124 150,138 T 250,136 T 350,138 Q 386,146 414,136 L 412,156 Q 350,164 250,154 T 48,158 Z"
+                              Fill="#30000000"/>
+
+                        <!-- Heavy glass base -->
+                        <Path Data="M 84,560 L 376,560 L 380,600 L 80,600 Z">
+                            <Path.Fill>
+                                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                    <GradientStop Offset="0" Color="#3A3F44"/>
+                                    <GradientStop Offset="0.2" Color="#9AA3AA"/>
+                                    <GradientStop Offset="0.5" Color="#1E2226"/>
+                                    <GradientStop Offset="0.8" Color="#9AA3AA"/>
+                                    <GradientStop Offset="1" Color="#3A3F44"/>
+                                </LinearGradientBrush>
+                            </Path.Fill>
+                        </Path>
+
+                        <!-- GymLo logo printed on the cup (colours set in code) -->
+                        <Path x:Name="CupIconBody"
+                              Data="M 196,262 L 264,262 L 254,330 L 206,330 Z"
+                              Stroke="#FFFFFF" StrokeThickness="8" StrokeJoin="Round"/>
+                        <Path x:Name="CupIconFill"
+                              Data="M 202,276 L 258,276 L 255,296 L 205,296 Z"
+                              Fill="#A3FF00"/>
+                        <Line x:Name="CupIconStraw"
+                              StartPoint="238,262" EndPoint="256,222"
+                              Stroke="#A3FF00" StrokeThickness="8" StrokeLineCap="Round"/>
+
+                        <Grid Width="460" Canvas.Top="350">
+                            <StackPanel HorizontalAlignment="Center" Spacing="6">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="CupShakeText" Text="GYM"
+                                               FontFamily="Arial Black, Arial" FontSize="44"
+                                               FontWeight="Black" Foreground="#FFFFFF"/>
+                                    <TextBlock Text="LO"
+                                               FontFamily="Arial Black, Arial" FontSize="44"
+                                               FontWeight="Black" Foreground="#A3FF00"/>
+                                </StackPanel>
+                                <TextBlock x:Name="CupTagText"
+                                           Text="FRESH PROTEIN  •  ANYTIME"
+                                           FontSize="15" FontWeight="Bold" LetterSpacing="3"
+                                           Foreground="#FFFFFF"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Glass outline (drawn over the liquid) -->
+                        <Path Data="M 30,20 L 430,20 L 380,600 L 80,600 Z"
+                              Stroke="#C3CDD4" StrokeThickness="3" StrokeJoin="Round"/>
+
+                        <!-- Rim -->
+                        <Border Width="420" Height="12" CornerRadius="6"
+                                Canvas.Left="20" Canvas.Top="14"
+                                Background="#11191D" BorderBrush="#35442A" BorderThickness="2"/>
+
+                        <!-- Light reflections on the glass -->
+                        <Path Data="M 52,40 L 72,40 L 104,556 L 94,556 Z" Fill="#59FFFFFF"/>
+                        <Path Data="M 400,40 L 410,40 L 372,556 L 366,556 Z" Fill="#33FFFFFF"/>
+                    </Canvas>
+                </Grid>
+            </Viewbox>
+
+            <!-- 3. Steps: Cup Ready - Adding Water - Adding Protein - Blending - Ready to Collect
+                    (built in code; the row height never changes) -->
+            <Grid x:Name="StepsGrid" Grid.Row="3" Margin="100,0,100,0" Height="170"/>
+
+            <!-- 4. Seconds box -->
+            <Border x:Name="TimerBox"
+                    Grid.Row="4"
+                    Width="700" Height="150"
+                    Margin="0,40,0,0"
+                    HorizontalAlignment="Center"
+                    Background="#1B2815"
+                    CornerRadius="36">
+                <Grid ColumnDefinitions="Auto,Auto,*" Margin="50,0,40,0" VerticalAlignment="Center">
+
+                    <!-- Stopwatch icon -->
+                    <Canvas Grid.Column="0" Width="66" Height="74" VerticalAlignment="Center">
+                        <Border Width="22" Height="9" CornerRadius="3" Background="#2F8F1F"
+                                Canvas.Left="22" Canvas.Top="0"/>
+                        <Ellipse Width="62" Height="62" Canvas.Left="2" Canvas.Top="11"
+                                 Stroke="#2F8F1F" StrokeThickness="7"/>
+                        <Line StartPoint="33,42" EndPoint="33,26"
+                              Stroke="#2F8F1F" StrokeThickness="6" StrokeLineCap="Round"/>
+                    </Canvas>
+
+                    <!-- Divider -->
+                    <Border Grid.Column="1" Width="2" Height="80" Background="#35442A"
+                            Margin="40,0,40,0" VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="22"
+                                VerticalAlignment="Center">
+                        <TextBlock x:Name="SecondsText"
+                                   Text="14 SEC"
+                                   FontFamily="Arial Black, Arial"
+                                   FontSize="64" FontWeight="Black"
+                                   Foreground="#F2F5EF"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="RemainingText"
+                                   Text="REMAINING"
+                                   FontSize="40" FontWeight="Bold"
+                                   LetterSpacing="2"
+                                   Foreground="#F2F5EF"
+                                   VerticalAlignment="Center"
+                                   Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 5. Footer line -->
+            <TextBlock x:Name="FooterText"
+                       Grid.Row="5"
+                       Text="PLEASE WAIT WHILE WE PREPARE YOUR SHAKE"
+                       FontSize="27"
+                       LetterSpacing="6"
+                       Foreground="#B8C2B0"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Margin="60,46,60,120"/>
+        </Grid>
+    </Viewbox>
+</UserControl>

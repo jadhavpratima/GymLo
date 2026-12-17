@@ -1,0 +1,352 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GymLo.Assets.Pages.AddOnsPage"
+             Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- Selectable card (flavour, scoop, add-on). Colours are set in AddOnsPage.axaml.cs -->
+        <Style Selector="Button.card">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="26">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Stretch"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.card:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- Plain text button (ALL CATEGORIES, nutrition row, popup ✕) -->
+        <Style Selector="Button.link">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <!-- Big round-ended button (ADD TO CART, CLOSE) -->
+        <Style Selector="Button.pill">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="34">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+
+        <Style Selector="Button.pill:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 GYMLO bar -->
+                <RowDefinition Height="Auto"/>   <!-- 1 ALL CATEGORIES -->
+                <RowDefinition Height="*"/>      <!-- 2 selection content (no scrolling) -->
+                <RowDefinition Height="Auto"/>   <!-- 3 YOUR MIX + ADD TO CART -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. Dark header bar with the GYMLO logo -->
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Panel Margin="60,0,60,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                    <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                        <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#FFFFFF"/>
+                        <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#A3FF00"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- 1. Back to the category screen -->
+            <Button x:Name="BackButton"
+                    Grid.Row="1"
+                    Classes="link"
+                    Margin="60,40,60,26"
+                    HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="22">
+                    <TextBlock Text="←" FontSize="40" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                    <TextBlock Text="ALL CATEGORIES"
+                               FontSize="28" FontWeight="Bold" LetterSpacing="4"
+                               Foreground="#A3FF00" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- 2. Selection content. NO scrolling: if it is ever taller than the space,
+                    the Viewbox shrinks it slightly so everything still fits. -->
+            <Viewbox Grid.Row="2"
+                     Stretch="Uniform"
+                     StretchDirection="DownOnly"
+                     VerticalAlignment="Top"
+                     HorizontalAlignment="Center"
+                     Margin="0,0,0,24">
+                <StackPanel Width="960" Spacing="22">
+
+                    <!-- Product header: picture, brand, name, tagline, badge -->
+                    <Border Background="#1B2815" BorderBrush="#35442A" BorderThickness="2"
+                            CornerRadius="32" Padding="22">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Width="260" Height="260"
+                                    Background="White" CornerRadius="8"
+                                    BoxShadow="0 16 34 0 #26000000"
+                                    ClipToBounds="True"
+                                    VerticalAlignment="Center">
+                                <Image x:Name="ProductImage" Stretch="Uniform" Margin="12"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="30,0,0,0"
+                                        VerticalAlignment="Center" Spacing="10">
+                                <TextBlock x:Name="OfficialText"
+                                           Text="OFFICIAL MUSCLEBLAZE PRODUCT"
+                                           FontSize="20" FontWeight="Bold" LetterSpacing="3"
+                                           Foreground="#A3FF00" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ProductNameText"
+                                           Text="Product"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="46" FontWeight="Black"
+                                           Foreground="#080A08" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="TaglineText"
+                                           FontSize="24" Foreground="#B8C2B0"
+                                           TextWrapping="Wrap"/>
+                                <Border Background="#172216" BorderBrush="#35442A" BorderThickness="2"
+                                        CornerRadius="30" Padding="20,8"
+                                        HorizontalAlignment="Left">
+                                    <TextBlock x:Name="BadgeText"
+                                               Text="LABEL-BASED NUTRITION"
+                                               FontSize="18" FontWeight="Bold" LetterSpacing="2.5"
+                                               Foreground="#A3FF00"/>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- 4 key numbers -->
+                    <Grid x:Name="TilesGrid"/>
+
+                    <!-- 01 CHOOSE FLAVOUR -->
+                    <StackPanel Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="01   CHOOSE FLAVOUR"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="34" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock x:Name="FlavourCountText" Grid.Column="1"
+                                       FontSize="24" Foreground="#B8C2B0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid x:Name="FlavourGrid"/>
+                    </StackPanel>
+
+                    <!-- 02 CHOOSE SCOOP SIZE -->
+                    <StackPanel Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="02   CHOOSE SCOOP SIZE"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="34" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock x:Name="ScoopHeadingText" Grid.Column="1"
+                                       FontSize="24" Foreground="#B8C2B0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid x:Name="ScoopGrid"/>
+
+                        <!-- "Protein quantity = actual protein, not powder..." (protein products only) -->
+                        <Border x:Name="ProteinNoteBorder"
+                                Background="#1B2815" BorderBrush="#35442A" BorderThickness="2"
+                                CornerRadius="22" Padding="26,18">
+                            <TextBlock x:Name="ProteinNoteText"
+                                       FontSize="23" Foreground="#A3FF00" TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 03 ADD SOMETHING EXTRA (Milk + Creatine) & ADD WATER (Normal + Child) -->
+                    <StackPanel x:Name="AddOnsSection" Spacing="16">
+                        <!-- 03 ADD SOMETHING EXTRA -->
+                        <Grid x:Name="AddOnsHeader" ColumnDefinitions="*,Auto">
+                            <TextBlock Text="03   ADD SOMETHING EXTRA"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="34" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock Grid.Column="1" Text="Optional"
+                                       FontSize="24" Foreground="#B8C2B0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid x:Name="AddOnsGrid"/>
+                        <TextBlock x:Name="AddOnsNoteText"
+                                   FontSize="20" Foreground="#B8C2B0" TextWrapping="Wrap"/>
+
+                        <!-- ADD WATER -->
+                        <Grid x:Name="WaterHeader" ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                            <TextBlock Text="ADD WATER"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="34" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock Grid.Column="1" Text="Choose temperature"
+                                       FontSize="24" Foreground="#B8C2B0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Grid x:Name="WaterGrid"/>
+                    </StackPanel>
+
+                    <!-- FULL NUTRITION & INGREDIENTS: tap to open the popup -->
+                    <Button x:Name="NutritionButton" Classes="card"
+                            Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                        <Grid ColumnDefinitions="*,Auto" Margin="34,30">
+                            <TextBlock Text="FULL NUTRITION &amp; INGREDIENTS"
+                                       FontSize="28" FontWeight="Bold" LetterSpacing="1.5"
+                                       Foreground="#F2F5EF" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="+" FontSize="48" FontWeight="Bold"
+                                       Foreground="#A3FF00" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- Picture note under the nutrition row (as in the whey / creatine / pre-workout photos) -->
+                    <TextBlock x:Name="ImageNoteText"
+                               Text="Product images are served from official MuscleBlaze-linked product imagery when internet is available; the offline view uses a stylized illustration; linked official photo opens in an internet browser."
+                               FontSize="21" Foreground="#B8C2B0" TextWrapping="Wrap"
+                               Margin="0,-10,0,0"/>
+
+                </StackPanel>
+            </Viewbox>
+
+            <!-- 3. Bottom bar: your mix + ADD TO CART -->
+            <Border Grid.Row="3" Background="#0F1A10" Padding="60,36,60,64">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel VerticalAlignment="Center" Spacing="4">
+                        <TextBlock Text="YOUR MIX"
+                                   FontSize="22" FontWeight="Bold" LetterSpacing="4"
+                                   Foreground="#A3FF00"/>
+                        <TextBlock x:Name="PriceText"
+                                   Text="₹0"
+                                   FontFamily="Arial Black, Arial"
+                                   FontSize="76" FontWeight="Black" Foreground="White"/>
+                        <!-- Fixed 2-line height: "with milk" / "with creatine" never makes the bar taller -->
+                        <TextBlock x:Name="MixText"
+                                   FontSize="26" Foreground="#D6DDD0"
+                                   TextWrapping="Wrap"
+                                   MaxLines="2"
+                                   TextTrimming="CharacterEllipsis"
+                                   Height="68"/>
+                    </StackPanel>
+
+                    <Button x:Name="ContinueButton"
+                            Grid.Column="1"
+                            Classes="pill"
+                            Width="500" Height="140"
+                            Background="#A3FF00"
+                            BorderBrush="#A3FF00"
+                            BorderThickness="2">
+                        <Grid ColumnDefinitions="*,Auto" Margin="44,0,28,0">
+                            <TextBlock Text="ADD TO CART"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="36" FontWeight="Black" LetterSpacing="1"
+                                       Foreground="#080A08" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" Width="90" Height="90"
+                                    CornerRadius="45" Background="#0F1A10">
+                                <TextBlock Text="→" FontSize="48"
+                                           Foreground="#A3FF00"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,-4,0,0"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- ================= NUTRITION POPUP (covers the whole screen, filling from the bottom) ================= -->
+            <Grid x:Name="NutritionOverlay" Grid.Row="0" Grid.RowSpan="4" IsVisible="False">
+
+                <!-- Dim background: tapping it also closes the popup -->
+                <Border x:Name="NutritionBackdrop" Background="#B3000000"/>
+
+                <Border Margin="0,150,0,0"
+                        Background="#111711"
+                        BorderBrush="#35442A" BorderThickness="0,2,0,0"
+                        CornerRadius="2"
+                        ClipToBounds="True">
+                    <Grid RowDefinitions="Auto,*,Auto">
+
+                        <!-- Title row (fixed) -->
+                        <Border Grid.Row="0" Padding="48,32,32,26"
+                                BorderBrush="#35442A" BorderThickness="0,0,0,2">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <TextBlock Text="FULL NUTRITION &amp; INGREDIENTS"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="34" FontWeight="Black"
+                                           Foreground="#F2F5EF" VerticalAlignment="Center"/>
+                                <Button x:Name="NutritionSizeButton" Grid.Column="1" Classes="link"
+                                        Width="140" Height="56" Margin="0,0,16,0"
+                                        Click="NutritionSize_Click">
+                                    <Border Background="#1B2815" BorderBrush="#3D6E3F" BorderThickness="1.5"
+                                            CornerRadius="16" Padding="12,8" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock x:Name="NutritionSizeText" Text="SIZE: LARGE" FontSize="20" FontWeight="Bold" Foreground="#A3FF00"/>
+                                    </Border>
+                                </Button>
+                                <Button x:Name="NutritionCloseX" Grid.Column="2" Classes="link"
+                                        Width="84" Height="84">
+                                    <TextBlock Text="✕" FontSize="44" Foreground="#A3FF00"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Only this part scrolls -->
+                        <ScrollViewer x:Name="NutritionScroll"
+                                      Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="NutritionBody" Margin="48,28,48,36" Spacing="24"/>
+                        </ScrollViewer>
+
+                        <!-- CLOSE button: fixed at the bottom, never scrolls -->
+                        <Border Grid.Row="2" Padding="48,24,48,40"
+                                Background="#111711"
+                                BorderBrush="#35442A" BorderThickness="0,2,0,0">
+                            <Button x:Name="NutritionCloseButton"
+                                    Classes="pill"
+                                    Height="120"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#0F1A10"
+                                    BorderBrush="#0F1A10"
+                                    BorderThickness="2">
+                                <TextBlock Text="CLOSE"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="36" FontWeight="Black" LetterSpacing="3"
+                                           Foreground="#A3FF00"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Button>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</UserControl>

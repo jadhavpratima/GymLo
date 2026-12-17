@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using AvaloniaApplication2.Services;
+using GymLo.Services;
 using PaymentApi.Endpoints;
 using PaymentApi.Middleware;
 using PaymentApi.Services;

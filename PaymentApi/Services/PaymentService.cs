@@ -1,4 +1,4 @@
-using AvaloniaApplication2.Services;
+using GymLo.Services;
 using PaymentApi.Contracts;
 using PaymentApi.Models;
 

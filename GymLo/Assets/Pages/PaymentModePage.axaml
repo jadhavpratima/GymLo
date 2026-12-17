@@ -1,0 +1,178 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="GymLo.Assets.Pages.PaymentModePage"
+             Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- Big rounded card button (UPI, Wallet) -->
+        <Style Selector="Button.card">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="40">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Stretch"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.card:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- Plain text button (BACK TO CART) -->
+        <Style Selector="Button.link">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 logo bar -->
+                <RowDefinition Height="*"/>      <!-- 1 content -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. Dark header bar with the GYMLO logo -->
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Panel Margin="60,0,60,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                    <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                        <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#FFFFFF"/>
+                        <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#A3FF00"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- 1. Content -->
+            <StackPanel Grid.Row="1" Margin="60,50,60,0" Spacing="0">
+
+                <!-- Back -->
+                <Button x:Name="BackButton" Classes="link" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="22">
+                        <TextBlock Text="←" FontSize="40" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                        <TextBlock Text="BACK TO CART"
+                                   FontSize="30" FontWeight="Bold" LetterSpacing="3"
+                                   Foreground="#A3FF00" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Step -->
+                <TextBlock Text="STEP 04 / CHECKOUT"
+                           Margin="0,50,0,0"
+                           FontSize="26" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00"/>
+
+                <!-- Title -->
+                <StackPanel Margin="0,26,0,0" Spacing="-8">
+                    <TextBlock Text="READY TO"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="104" FontWeight="Black"
+                               Foreground="#F2F5EF"/>
+                    <TextBlock Text="FUEL UP?"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="104" FontWeight="Black"
+                               Foreground="#A3FF00"/>
+                </StackPanel>
+
+                <!-- Total price -->
+                <TextBlock x:Name="PriceText"
+                           Text="₹0"
+                           Margin="0,34,0,0"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="52" FontWeight="Black"
+                           Foreground="#A3FF00"/>
+
+                <!-- Heading -->
+                <TextBlock Text="CHOOSE YOUR PAYMENT METHOD"
+                           Margin="0,60,0,0"
+                           FontSize="26" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00"/>
+
+                <!-- UPI card -->
+                <Button x:Name="UpiButton" Classes="card"
+                        Margin="0,28,0,0" Height="300"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="44,0,60,0">
+                        <Border Width="110" Height="110" CornerRadius="26"
+                                Background="#1B2815" VerticalAlignment="Center">
+                            <TextBlock Text="₹" FontSize="64" FontWeight="Black"
+                                       Foreground="#F2F5EF"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="40,0,0,0"
+                                    VerticalAlignment="Center" Spacing="10">
+                            <TextBlock Text="UPI"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="52" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock Text="Pay using your favourite UPI application."
+                                       FontSize="27" Foreground="#B8C2B0" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2" Text="→" FontSize="64"
+                                   Foreground="#A3FF00" VerticalAlignment="Center"/>
+                    </Grid>
+                </Button>
+
+                <!-- Wallet card -->
+                <Button x:Name="WalletButton" Classes="card"
+                        Margin="0,34,0,0" Height="300"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="44,0,60,0">
+                        <Border Width="110" Height="110" CornerRadius="26"
+                                Background="#1B2815" VerticalAlignment="Center">
+                            <Panel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Ellipse Width="56" Height="56"
+                                         Stroke="#F2F5EF" StrokeThickness="5"/>
+                                <Ellipse Width="28" Height="28" Fill="#F2F5EF"/>
+                            </Panel>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="40,0,0,0"
+                                    VerticalAlignment="Center" Spacing="10">
+                            <TextBlock Text="Wallet"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="52" FontWeight="Black" Foreground="#F2F5EF"/>
+                            <TextBlock Text="Continue with Phone Number"
+                                       FontSize="27" Foreground="#B8C2B0" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="2" Text="→" FontSize="64"
+                                   Foreground="#A3FF00" VerticalAlignment="Center"/>
+                    </Grid>
+                </Button>
+
+                <!-- Footer note -->
+                <TextBlock Text="PROTOTYPE CHECKOUT / NO LIVE CHARGES OR DISPENSING"
+                           Margin="0,44,0,0"
+                           FontSize="24" Foreground="#B8C2B0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</UserControl>
