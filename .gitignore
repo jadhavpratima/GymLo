@@ -1,0 +1,22 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+
+# Visual Studio / .vs
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

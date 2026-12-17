@@ -1,0 +1,351 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaApplication2.Assets.Pages.ErrorPage">
+
+    <!-- ============================================================= -->
+    <!-- THEME                                                         -->
+    <!--   BLACK      #0A0A0A (page)   #121212 (panels)                -->
+    <!--   RED/ALERT  #FF4D4D  (warning border / alert accent)         -->
+    <!--   BRAND ACCENT #7CB82F / #FA5B02                             -->
+    <!--   WHITE      text only                                        -->
+    <!-- ============================================================= -->
+
+    <UserControl.Styles>
+
+        <!-- RETURN BUTTON -->
+        <Style Selector="Button.returnButton">
+            <Setter Property="Background" Value="#FA5B02"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FFA033"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="FontFamily" Value="Cascadia Mono"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="LetterSpacing" Value="3"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="RenderTransform" Value="scale(1)"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.08" Easing="CubicEaseOut"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.12"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12"/>
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.returnButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF6F1A"/>
+            <Setter Property="BorderBrush" Value="#FFA033"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="Button.returnButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.95)"/>
+        </Style>
+        <Style Selector="Button.returnButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#D94E00"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- ============================================================= -->
+    <!-- PORTRAIT DESIGN AREA (1080 x 1920)                             -->
+    <!-- ============================================================= -->
+
+    <Viewbox Stretch="Fill">
+
+        <Canvas Width="1080"
+                Height="1920"
+                Background="#0A0A0A">
+
+            <!-- BACKGROUND IMAGE -->
+            <Image Source="/Assets/Image/CompletedPageBackground.png"
+                   Width="1080"
+                   Height="1920"
+                   Stretch="Fill"
+                   Opacity="0.4"/>
+
+            <Rectangle Width="1080"
+                       Height="1920"
+                       Fill="#E6050505"/>
+
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
+
+            <TextBlock FontFamily="Cascadia Mono"
+                       FontSize="54"
+                       FontWeight="Black"
+                       LetterSpacing="3"
+                       Canvas.Left="60"
+                       Canvas.Top="65">
+                <Run Text="GYMLO" Foreground="White"/>
+            </TextBlock>
+
+            <TextBlock Text="SYSTEM ALERT  •  PREPARATION ISSUE"
+                       FontFamily="Cascadia Mono"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       LetterSpacing="3"
+                       Foreground="#FF4D4D"
+                       Canvas.Left="64"
+                       Canvas.Top="138"/>
+
+            <Border Width="960"
+                    Height="3"
+                    Background="#A3FF00"
+                    CornerRadius="2"
+                    Canvas.Left="60"
+                    Canvas.Top="190"/>
+
+            <!-- ================================================= -->
+            <!-- ALERT STATUS PANEL                                -->
+            <!-- ================================================= -->
+
+            <Border Width="860"
+                    Height="90"
+                    Background="#B31A0505"
+                    BorderBrush="#FF4D4D"
+                    BorderThickness="2"
+                    CornerRadius="16"
+                    Canvas.Left="110"
+                    Canvas.Top="240"
+                    BoxShadow="0 0 25 0 #44FF4D4D">
+
+                <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center" Margin="28,0">
+                    <Border Grid.Column="0"
+                            Width="6"
+                            Height="54"
+                            Background="#FF4D4D"
+                            CornerRadius="3"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="DRINK PREPARATION FAILED"
+                               FontFamily="Cascadia Mono"
+                               FontSize="26"
+                               FontWeight="Black"
+                               LetterSpacing="4"
+                               Foreground="#FF4D4D"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <Border Grid.Column="2"
+                            Width="6"
+                            Height="54"
+                            Background="#FF4D4D"
+                            CornerRadius="3"/>
+                </Grid>
+
+            </Border>
+
+            <!-- ================================================= -->
+            <!-- APOLOGY & ERROR DETAILS CARD                      -->
+            <!-- ================================================= -->
+
+            <Border Width="860"
+                    Height="660"
+                    Background="#CC121212"
+                    BorderBrush="#333333"
+                    BorderThickness="2"
+                    CornerRadius="22"
+                    Canvas.Left="110"
+                    Canvas.Top="370"
+                    BoxShadow="0 0 40 0 #33000000">
+
+                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Spacing="24"
+                            Margin="40,20">
+
+                    <!-- WARNING ICON -->
+                    <Border Width="110"
+                            Height="110"
+                            CornerRadius="55"
+                            Background="#22FF4D4D"
+                            BorderBrush="#FF4D4D"
+                            BorderThickness="3"
+                            HorizontalAlignment="Center"
+                            BoxShadow="0 0 30 0 #33FF4D4D">
+                        <TextBlock Text="!"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="64"
+                                   FontWeight="Black"
+                                   Foreground="#FF4D4D"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <!-- APOLOGY TITLE -->
+                    <TextBlock Text="WE SINCERELY APOLOGIZE"
+                               FontFamily="Cascadia Mono"
+                               FontSize="36"
+                               FontWeight="Black"
+                               LetterSpacing="3"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+
+                    <!-- DECORATIVE ACCENT LINE -->
+                    <Border Width="80"
+                            Height="4"
+                            Background="#FF4D4D"
+                            CornerRadius="2"
+                            HorizontalAlignment="Center"/>
+
+                    <!-- APOLOGY MESSAGE -->
+                    <TextBlock Text="We were unable to complete your drink due to an unexpected machine interruption during the preparation process."
+                               FontFamily="Cascadia Mono"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#CCCCCC"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               MaxWidth="740"/>
+
+                    <!-- DETAILED ERROR REASON BOX -->
+                    <Border Background="#1A1A1A"
+                            BorderBrush="#44FF4D4D"
+                            BorderThickness="1.5"
+                            CornerRadius="12"
+                            Padding="24,16"
+                            HorizontalAlignment="Center">
+                        <StackPanel Spacing="6" HorizontalAlignment="Center">
+                            <TextBlock Text="SYSTEM DIAGNOSTIC:"
+                                       FontFamily="Cascadia Mono"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       LetterSpacing="2"
+                                       Foreground="#888888"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ErrorMessageText"
+                                       Text="Cup could not be positioned in dispenser."
+                                       FontFamily="Cascadia Mono"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="#FFA8A8"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       MaxWidth="700"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- REFUND NOTE -->
+                    <TextBlock Text="Any deducted payment will be refunded immediately. Please speak with store staff for assistance."
+                               FontFamily="Cascadia Mono"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#FA5B02"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ================================================= -->
+            <!-- STORE ASSISTANCE & ORDER DETAILS CARD             -->
+            <!-- ================================================= -->
+
+            <Border Width="860"
+                    Height="340"
+                    Background="#D9180D05"
+                    BorderBrush="#FA5B02"
+                    BorderThickness="2"
+                    CornerRadius="22"
+                    Canvas.Left="110"
+                    Canvas.Top="1070"
+                    BoxShadow="0 0 45 0 #33FA5B02">
+
+                <StackPanel VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Spacing="20"
+                            Margin="40,20">
+
+                    <!-- CARD TAG -->
+                    <Border Background="#1AFA5B02"
+                            CornerRadius="8"
+                            Padding="16,6"
+                            HorizontalAlignment="Center">
+                        <TextBlock Text="ASSISTANCE &amp; REFUNDS"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   LetterSpacing="3"
+                                   Foreground="#FFA033"/>
+                    </Border>
+
+                    <!-- CALL TO ACTION -->
+                    <TextBlock Text="PLEASE CONTACT STORE STAFF FOR ASSISTANCE"
+                               FontFamily="Cascadia Mono"
+                               FontSize="22"
+                               FontWeight="Black"
+                               LetterSpacing="1"
+                               Foreground="#FFFFFF"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+
+                    <TextBlock Text="Our on-site team is available to help resolve your order or process your immediate refund."
+                               FontFamily="Cascadia Mono"
+                               FontSize="16"
+                               FontWeight="Medium"
+                               Foreground="#CCCCCC"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               MaxWidth="740"/>
+
+                    <!-- MACHINE & ORDER ID IDENTIFICATION BADGE -->
+                    <Border Background="#121212"
+                            BorderBrush="#FA5B02"
+                            BorderThickness="1.5"
+                            CornerRadius="14"
+                            Padding="28,14"
+                            HorizontalAlignment="Center">
+                        <TextBlock x:Name="MachineDetailsText"
+                                   Text="MACHINE ID: GYMLO-01   |   ORDER ID: -"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   LetterSpacing="2"
+                                   Foreground="#FFA033"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- ================================================= -->
+            <!-- RETURN HOME BUTTON                                -->
+            <!-- ================================================= -->
+
+            <Button x:Name="ReturnButton"
+                    Classes="returnButton"
+                    Width="860"
+                    Height="90"
+                    Content="RETURN TO HOME (15S)"
+                    Canvas.Left="110"
+                    Canvas.Top="1490"
+                    Click="ReturnButton_Click"/>
+
+            <!-- FOOTER -->
+            <TextBlock Text="GYMLO    |    AUTOMATED DRINK SYSTEM"
+                       FontFamily="Cascadia Mono"
+                       FontSize="13"
+                       FontWeight="Bold"
+                       LetterSpacing="2"
+                       Foreground="#B8C2B0"
+                       Canvas.Left="110"
+                       Canvas.Top="1630"/>
+
+        </Canvas>
+
+    </Viewbox>
+
+</UserControl>

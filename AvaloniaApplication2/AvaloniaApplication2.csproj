@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<RootNamespace>AvaloniaApplication2</RootNamespace>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+	</PropertyGroup>
+
+
+	<ItemGroup>
+
+		<PackageReference Include="Avalonia" Version="12.1.0" />
+
+		<PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
+
+		<PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+			<IncludeAssets Condition="'$(Configuration)' != 'Debug'">
+				None
+			</IncludeAssets>
+
+			<PrivateAssets Condition="'$(Configuration)' != 'Debug'">
+				All
+			</PrivateAssets>
+		</PackageReference>
+
+		<!-- Required for PhonePe QR -->
+		<PackageReference Include="ZXing.Net" Version="0.16.11" />
+
+	</ItemGroup>
+
+
+	<!-- =============================== -->
+	<!-- SHAKE LAB IMAGES                 -->
+	<!-- =============================== -->
+
+	<ItemGroup>
+<AvaloniaResource Include="Assets\Image\**" />
+
+	</ItemGroup>
+
+
+	<!-- =============================== -->
+	<!-- KEEP FOLDERS                     -->
+	<!-- =============================== -->
+
+	<ItemGroup>
+
+		<Folder Include="Assets\SVG\" />
+
+		<Folder Include="Assets\Video\" />
+
+	</ItemGroup>
+
+
+</Project>

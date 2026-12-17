@@ -1,0 +1,23 @@
+[Unit]
+Description=GYMLO payment API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=pi
+Group=pi
+WorkingDirectory=/opt/gymlo-payment-api
+ExecStart=/usr/bin/dotnet /opt/gymlo-payment-api/PaymentApi.dll
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5001
+EnvironmentFile=/etc/gymlo-payment-api.env
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gymlo-payment-api
+
+[Install]
+WantedBy=multi-user.target

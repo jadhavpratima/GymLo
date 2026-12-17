@@ -1,0 +1,25 @@
+@PaymentApi_HostAddress = http://127.0.0.1:5001
+
+### Health check
+GET {{PaymentApi_HostAddress}}/health
+Accept: application/json
+
+###
+
+### Create a PhonePe QR (requires the PhonePe test configuration on the API host)
+POST {{PaymentApi_HostAddress}}/api/payments/qr
+Content-Type: application/json
+
+{
+  "provider": "PhonePe",
+  "accountId": "YOUR_PHONEPE_MID",
+  "orderId": "test-order-001",
+  "amount": 1.00
+}
+
+### Check payment state (replace with paymentId from the create response)
+GET {{PaymentApi_HostAddress}}/api/payments/YOUR_PAYMENT_ID
+Accept: application/json
+
+### Cancel a pending payment session
+POST {{PaymentApi_HostAddress}}/api/payments/YOUR_PAYMENT_ID/cancel

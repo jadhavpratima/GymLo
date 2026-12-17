@@ -1,0 +1,437 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaApplication2.Assets.Pages.WalletPaymentPage"
+             Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- Plain text button (back, X) -->
+        <Style Selector="Button.link">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <!-- Big round-ended button (PAY, PROCEED) -->
+        <Style Selector="Button.pill">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="50">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.pill:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- Outlined rounded button (+ ADD MONEY, +/- amount buttons) -->
+        <Style Selector="Button.outline">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="30">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="Button.outline:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 logo bar -->
+                <RowDefinition Height="*"/>      <!-- 1 content -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. Dark header bar with the GYMLO logo -->
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Panel Margin="60,0,60,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                    <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                        <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#FFFFFF"/>
+                        <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#A3FF00"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- 1. Content -->
+            <StackPanel Grid.Row="1" Margin="60,36,60,0">
+
+                <!-- Back + Change Password -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Button x:Name="BackButton" Classes="link" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="22">
+                            <TextBlock Text="←" FontSize="44" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                            <TextBlock Text="BACK TO PAYMENT"
+                                       FontSize="30" FontWeight="Bold" LetterSpacing="3"
+                                       Foreground="#A3FF00" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="ChangePasswordButton" Grid.Column="1" Classes="outline"
+                            Height="64" Padding="26,0"
+                            Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="CHANGE PASSWORD"
+                                   FontSize="24" FontWeight="Bold" LetterSpacing="1.5"
+                                   Foreground="#A3FF00"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Button>
+                </Grid>
+
+                <!-- Step -->
+                <TextBlock Text="STEP 04 / WALLET PAYMENT"
+                           Margin="0,32,0,0"
+                           FontSize="26" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00"/>
+
+                <!-- Title -->
+                <StackPanel Margin="0,18,0,0" Spacing="-8">
+                    <TextBlock Text="YOUR WALLET."
+                               FontFamily="Arial Black, Arial"
+                               FontSize="96" FontWeight="Black"
+                               Foreground="#F2F5EF"/>
+                    <TextBlock Text="READY TO GO."
+                               FontFamily="Arial Black, Arial"
+                               FontSize="96" FontWeight="Black"
+                               Foreground="#A3FF00"/>
+                </StackPanel>
+
+                <!-- Wallet card -->
+                <Border Margin="0,36,0,0"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="48" Padding="52,44,52,40">
+                    <StackPanel Spacing="0">
+
+                        <!-- Balance block -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Width="128" Height="128" CornerRadius="32"
+                                    Background="#1B2815" VerticalAlignment="Top">
+                                <Panel Width="62" Height="52"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Border BorderBrush="#0F1A10" BorderThickness="5"
+                                            CornerRadius="12"/>
+                                    <Border Width="20" Height="18" Margin="0,0,-2,0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            BorderBrush="#0F1A10" BorderThickness="5"
+                                            CornerRadius="7" Background="#1B2815"/>
+                                </Panel>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="36,0,0,0" Spacing="0">
+                                <TextBlock Text="Wallet balance"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="52" FontWeight="Black" Foreground="#F2F5EF"/>
+                                <TextBlock x:Name="BalanceText"
+                                           Text="₹0"
+                                           Margin="0,2,0,0"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="98" FontWeight="Black" Foreground="#F2F5EF"/>
+                                <TextBlock Text="Available balance"
+                                           FontSize="30" Foreground="#B8C2B0"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- + ADD MONEY -->
+                        <Button x:Name="AddMoneyButton" Classes="outline"
+                                Margin="0,40,0,0" Height="116"
+                                Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                            <TextBlock Text="+ ADD MONEY"
+                                       FontSize="38" FontWeight="Bold" LetterSpacing="1.5"
+                                       Foreground="#A3FF00"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <Border Height="2" Margin="0,38,0,0" Background="#35442A"/>
+
+                        <!-- Order total -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,32,0,0">
+                            <TextBlock Text="Order total"
+                                       FontSize="38" Foreground="#B8C2B0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TotalText" Grid.Column="1"
+                                       Text="₹0"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="44" FontWeight="Black" Foreground="#F2F5EF"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Height="2" Margin="0,30,0,0" Background="#35442A"/>
+
+                        <!-- Balance after payment -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,30,0,0">
+                            <TextBlock Text="Balance after payment"
+                                       FontSize="38" Foreground="#B8C2B0"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="AfterText" Grid.Column="1"
+                                       Text="₹0"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="44" FontWeight="Black" Foreground="#A3FF00"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- PAY -->
+                        <Button x:Name="PayButton" Classes="pill"
+                                Margin="0,42,0,0" Height="134"
+                                Background="#A3FF00" BorderBrush="#A3FF00" BorderThickness="2">
+                            <TextBlock Text="PAY"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="48" FontWeight="Black" Foreground="#080A08"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <!-- secure note -->
+                        <StackPanel Orientation="Horizontal" Spacing="18"
+                                    HorizontalAlignment="Center" Margin="0,30,0,0">
+                            <Panel Width="32" Height="40" VerticalAlignment="Center">
+                                <Path Data="M7,19 L7,13 A9,9 0 0 1 25,13 L25,19"
+                                      Stroke="#B8C2B0" StrokeThickness="4"/>
+                                <Border Width="32" Height="24" CornerRadius="5"
+                                        Background="#35442A" VerticalAlignment="Bottom"/>
+                            </Panel>
+                            <TextBlock Text="Secure wallet payment"
+                                       FontSize="30" Foreground="#B8C2B0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer note -->
+                <TextBlock Text="PROTOTYPE CHECKOUT / NO LIVE CHARGES OR DISPENSING"
+                           Margin="0,36,0,0"
+                           FontSize="24" Foreground="#B8C2B0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- ============ POPUP 1: ADD MONEY (amount adjuster, then QR) ============ -->
+            <Grid x:Name="AddOverlay" Grid.RowSpan="2"
+                  Background="#B3000000" IsVisible="False">
+                <Border Width="940"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="56" Padding="56,44,56,52">
+                    <StackPanel>
+
+                        <!-- title + X -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="AddTitle" Text="Add money"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="58" FontWeight="Black" Foreground="#F2F5EF"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="AddCloseButton" Grid.Column="1" Classes="link"
+                                    Width="100" Height="100">
+                                <TextBlock Text="✕" FontSize="52" FontWeight="Bold"
+                                           Foreground="#B8C2B0"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+
+                        <!-- Step A: adjust amount with +/- buttons -->
+                        <StackPanel x:Name="AmountPanel">
+                            <TextBlock Text="Use the buttons to choose how much to add"
+                                       Margin="0,20,0,32"
+                                       FontSize="32" Foreground="#B8C2B0"/>
+
+                            <!-- current amount -->
+                            <Border Background="#141A12"
+                                    BorderBrush="#35442A" BorderThickness="2"
+                                    CornerRadius="36"
+                                    Height="170">
+                                <TextBlock x:Name="AmountValueText"
+                                           Text="₹0"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="96" FontWeight="Black" Foreground="#F2F5EF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- offer tab: shows when the amount is inside an offer range -->
+                            <Panel Height="64" Margin="0,20,0,0">
+                                <Border x:Name="OfferTab" IsVisible="False"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        Background="#1B2815" CornerRadius="30" Padding="28,10">
+                                    <TextBlock x:Name="OfferText" Text=""
+                                               FontSize="28" FontWeight="Bold"
+                                               Foreground="#A3FF00"/>
+                                </Border>
+                            </Panel>
+
+                            <!-- -500  -1000  +1000  +500 -->
+                            <Grid ColumnDefinitions="*,20,*,20,*,20,*" Margin="0,36,0,0">
+                                <Button x:Name="Minus500Button" Grid.Column="0" Classes="outline"
+                                        Height="150"
+                                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                    <TextBlock Text="-500"
+                                               FontFamily="Arial Black, Arial"
+                                               FontSize="44" FontWeight="Black" Foreground="#C0392B"/>
+                                </Button>
+                                <Button x:Name="Minus1000Button" Grid.Column="2" Classes="outline"
+                                        Height="150"
+                                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                    <TextBlock Text="-1000"
+                                               FontFamily="Arial Black, Arial"
+                                               FontSize="44" FontWeight="Black" Foreground="#C0392B"/>
+                                </Button>
+                                <Button x:Name="Plus1000Button" Grid.Column="4" Classes="outline"
+                                        Height="150"
+                                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                    <TextBlock Text="+1000"
+                                               FontFamily="Arial Black, Arial"
+                                               FontSize="44" FontWeight="Black" Foreground="#A3FF00"/>
+                                </Button>
+                                <Button x:Name="Plus500Button" Grid.Column="6" Classes="outline"
+                                        Height="150"
+                                        Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                    <TextBlock Text="+500"
+                                               FontFamily="Arial Black, Arial"
+                                               FontSize="44" FontWeight="Black" Foreground="#A3FF00"/>
+                                </Button>
+                            </Grid>
+
+                            <!-- two small offer tabs, always visible (matching one turns green) -->
+                            <StackPanel Margin="0,28,0,0" Spacing="10">
+                                <Border x:Name="Offer5Tab" HorizontalAlignment="Center"
+                                        Background="#141A12" CornerRadius="30" Padding="28,10">
+                                    <TextBlock x:Name="Offer5Text"
+                                               Text="₹3,000 – ₹5,999 → 5% extra"
+                                               FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                                </Border>
+                                <Border x:Name="Offer6Tab" HorizontalAlignment="Center"
+                                        Background="#141A12" CornerRadius="30" Padding="28,10">
+                                    <TextBlock x:Name="Offer6Text"
+                                               Text="₹6,000 – ₹8,999 → 6% extra"
+                                               FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- PROCEED (disabled while amount is 0) -->
+                            <Button x:Name="ProceedButton" Classes="pill"
+                                    Margin="0,40,0,0" Height="140"
+                                    Background="#A3FF00" BorderBrush="#A3FF00" BorderThickness="2"
+                                    Opacity="0.4" IsEnabled="False">
+                                <TextBlock Text="PROCEED TO PAY"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="46" FontWeight="Black" Foreground="#080A08"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Step B: QR -->
+                        <StackPanel x:Name="QrPanel" IsVisible="False" Margin="0,30,0,0">
+                            <Border Width="600" Height="600" CornerRadius="40"
+                                    Background="#141A12" Padding="40"
+                                    HorizontalAlignment="Center">
+                                <Border Background="#FFFFFF" CornerRadius="24">
+                                    <Grid>
+                                        <TextBlock x:Name="QrPlaceholder"
+                                                   Text="CREATING QR"
+                                                   FontSize="30" FontWeight="Bold" LetterSpacing="4"
+                                                   Foreground="#F2F5EF"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                        <Image x:Name="QrImage"
+                                               Width="480" Height="480"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Stretch="Fill" IsVisible="False"/>
+                                    </Grid>
+                                </Border>
+                            </Border>
+
+                            <TextBlock Text="WAITING FOR PAYMENT"
+                                       Margin="0,30,0,0"
+                                       FontSize="28" FontWeight="Bold" LetterSpacing="4"
+                                       Foreground="#B8C2B0"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="QrCountdownText"
+                                       Text="TIME LEFT 180 SEC"
+                                       Margin="0,14,0,0"
+                                       FontSize="30" FontWeight="Bold" LetterSpacing="3"
+                                       Foreground="#A3FF00"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============ POPUP 2: SUCCESS / FAILED / TIMED OUT ============ -->
+            <Grid x:Name="ResultOverlay" Grid.RowSpan="2"
+                  Background="#B3000000" IsVisible="False">
+                <Border Width="800"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="56" Padding="56,30,56,56">
+                    <StackPanel>
+
+                        <Button x:Name="ResultCloseButton" Classes="link"
+                                HorizontalAlignment="Right" Width="100" Height="100">
+                            <TextBlock Text="✕" FontSize="52" FontWeight="Bold"
+                                       Foreground="#B8C2B0"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <Border x:Name="ResultIconBox" Width="160" Height="160" CornerRadius="80"
+                                Background="#A3FF00" HorizontalAlignment="Center">
+                            <TextBlock x:Name="ResultIcon" Text="✓" FontSize="96" FontWeight="Black"
+                                       Foreground="#FFFFFF"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <TextBlock x:Name="ResultTitle" Text="SUCCESS"
+                                   Margin="0,36,0,0"
+                                   FontFamily="Arial Black, Arial"
+                                   FontSize="64" FontWeight="Black" Foreground="#F2F5EF"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="ResultMessage" Text=""
+                                   Margin="0,20,0,0"
+                                   FontSize="36" Foreground="#B8C2B0"
+                                   TextWrapping="Wrap" TextAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock Text="This closes automatically in 2 seconds"
+                                   Margin="0,36,0,0"
+                                   FontSize="24" Foreground="#B8C2B0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,161 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaApplication2.Assets.Pages.EditImageWindow"
+        Title="EDIT IMAGE"
+        Width="1080" Height="1920"
+        WindowStartupLocation="CenterOwner"
+        WindowState="FullScreen"
+        CanResize="False"
+        WindowDecorations="None"
+        Background="#000000">
+
+    <Window.Styles>
+
+        <!-- Shared pill button shape -->
+        <Style Selector="Button.pill">
+            <Setter Property="Height" Value="110"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_Bg"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="40">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          FontSize="{TemplateBinding FontSize}"
+                                          FontWeight="{TemplateBinding FontWeight}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.pill:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+        <Style Selector="Button.pill:disabled">
+            <Setter Property="Opacity" Value="0.4"/>
+        </Style>
+
+        <!-- Lime (SAVE) -->
+        <Style Selector="Button.save">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+        <Style Selector="Button.save:pointerover /template/ Border#PART_Bg">
+            <Setter Property="Background" Value="#C8F67F"/>
+            <Setter Property="BorderBrush" Value="#C8F67F"/>
+        </Style>
+        <Style Selector="Button.save:pressed /template/ Border#PART_Bg">
+            <Setter Property="Background" Value="#A3DE48"/>
+            <Setter Property="BorderBrush" Value="#A3DE48"/>
+        </Style>
+
+        <!-- Soft white (NEW IMAGE, CANCEL) -->
+        <Style Selector="Button.cancel">
+            <Setter Property="Background" Value="#111711"/>
+            <Setter Property="BorderBrush" Value="#35442A"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+        <Style Selector="Button.cancel:pointerover /template/ Border#PART_Bg">
+            <Setter Property="Background" Value="#172216"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+        </Style>
+        <Style Selector="Button.cancel:pressed /template/ Border#PART_Bg">
+            <Setter Property="Background" Value="#1B2815"/>
+        </Style>
+
+    </Window.Styles>
+
+    <!-- Same full-screen panel size as DrinkEditPage (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Heading -->
+            <StackPanel Grid.Row="0" Margin="60,60,60,20">
+                <!-- fixed, cannot be changed -->
+                <TextBlock x:Name="DrinkIdText"
+                           Text="DRINK ID: 1"
+                           FontSize="24" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00"
+                           Margin="0,0,0,16"/>
+
+                <TextBlock Text="EDIT"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="96" FontWeight="Black"
+                           Foreground="#F2F5EF"/>
+
+                <TextBlock Text="IMAGE"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="96" FontWeight="Black"
+                           Foreground="#A3FF00"
+                           Margin="0,-14,0,0"/>
+
+                <TextBlock Text="Pick a new picture. It is only replaced when you press SAVE."
+                           FontSize="26"
+                           Foreground="#B8C2B0"
+                           TextWrapping="Wrap"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <!-- Image preview -->
+            <StackPanel Grid.Row="1" Margin="60,0,60,0" VerticalAlignment="Top">
+                <TextBlock Text="CURRENT IMAGE"
+                           FontSize="24" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00" Margin="12,0,0,14"/>
+
+                <Border Width="750" Height="750"
+                        Background="#111711"
+                        BorderBrush="#35442A"
+                        BorderThickness="3"
+                        CornerRadius="40"
+                        ClipToBounds="True">
+                    <Image x:Name="DrinkImagePreview"
+                           Stretch="Uniform"
+                           Margin="30"/>
+                </Border>
+            </StackPanel>
+
+            <!-- Bottom: status + buttons -->
+            <StackPanel Grid.Row="2" Margin="60,16,60,36" Spacing="16">
+
+                <TextBlock x:Name="StatusText"
+                           FontSize="24" FontWeight="Bold" LetterSpacing="3"
+                           Foreground="#A3FF00"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <Button x:Name="NewImageButton"
+                        Classes="pill cancel"
+                        Content="NEW IMAGE"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <Button x:Name="SaveButton"
+                            Grid.Column="0"
+                            Classes="pill save"
+                            Content="SAVE"
+                            IsEnabled="False"/>
+
+                    <Button x:Name="CancelButton"
+                            Grid.Column="1"
+                            Classes="pill cancel"
+                            Content="CANCEL"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</Window>

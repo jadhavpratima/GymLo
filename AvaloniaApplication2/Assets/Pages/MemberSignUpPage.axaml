@@ -1,0 +1,1123 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaApplication2.Assets.Pages.MemberSignUpPage"
+             Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- Plain text button (back, links, eye, X) -->
+        <Style Selector="Button.link">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <!-- Big round-ended button -->
+        <Style Selector="Button.pill">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="50">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Stretch"
+                                          VerticalContentAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Button.pill:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- TextBox with no border of its own -->
+        <Style Selector="TextBox.plain">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+        <Style Selector="TextBox.plain:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBox.plain:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- MEMBER KEYPAD STYLES -->
+        <Style Selector="Button.memberKeypadDigit">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="40"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Background" Value="#CC192E1B"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#2E5230"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.memberKeypadDigit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E6254A28"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.memberKeypadDigit:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.memberKeypadAction">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Background" Value="#CC2B3828"/>
+            <Setter Property="Foreground" Value="#FF9E9E"/>
+            <Setter Property="BorderBrush" Value="#523B2E"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.memberKeypadAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E63F2828"/>
+            <Setter Property="BorderBrush" Value="#FF7A7A"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.memberKeypadAction:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF7A7A"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.memberKeypadNav">
+            <Setter Property="Height" Value="88"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Background" Value="#CC1F3A22"/>
+            <Setter Property="Foreground" Value="#A3FF00"/>
+            <Setter Property="BorderBrush" Value="#3D6E3F"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.memberKeypadNav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E62C5430"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.memberKeypadNav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.keypadDone">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.keypadDone:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#C9FF75"/>
+            <Setter Property="BorderBrush" Value="#C9FF75"/>
+            <Setter Property="Foreground" Value="#000000"/>
+        </Style>
+        <Style Selector="Button.keypadDone:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <!-- QWERTY KEYBOARD STYLES -->
+        <Style Selector="Button.qwertyKey">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="46"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="#CC192E1B"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#2E5230"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.qwertyKey:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E6254A28"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.qwertyKey:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.qwertyNum">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Background" Value="#CC1F3A22"/>
+            <Setter Property="Foreground" Value="#A3FF00"/>
+            <Setter Property="BorderBrush" Value="#2E5230"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.qwertyNum:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E62C5430"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.qwertyNum:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.qwertyAction">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="46"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="#CC2B3828"/>
+            <Setter Property="Foreground" Value="#A3FF00"/>
+            <Setter Property="BorderBrush" Value="#523B2E"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.qwertyAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E63F2828"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.qwertyAction:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.qwertyDone">
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="MinHeight" Value="46"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.qwertyDone:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#C9FF75"/>
+            <Setter Property="BorderBrush" Value="#C9FF75"/>
+            <Setter Property="Foreground" Value="#000000"/>
+        </Style>
+        <Style Selector="Button.qwertyDone:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>   <!-- 0 logo bar -->
+                <RowDefinition Height="*"/>      <!-- 1 content -->
+            </Grid.RowDefinitions>
+
+            <!-- 0. Dark header bar with the GYMLO logo -->
+            <Border Grid.Row="0" Height="150" Background="#0F1A10">
+                <Panel Margin="60,0,60,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Image x:Name="LogoImage" Height="120" Stretch="Uniform" IsVisible="False"/>
+                    <StackPanel x:Name="LogoText" Orientation="Horizontal">
+                        <TextBlock Text="GYM" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#FFFFFF"/>
+                        <TextBlock Text="LO" FontFamily="Arial Black, Arial" FontSize="64"
+                                   FontWeight="Black" Foreground="#A3FF00"/>
+                    </StackPanel>
+                </Panel>
+            </Border>
+
+            <!-- 1. Content -->
+            <StackPanel Grid.Row="1" Margin="60,30,60,0">
+
+                <!-- Back -->
+                <Button x:Name="BackButton" Classes="link" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal" Spacing="22">
+                        <TextBlock Text="←" FontSize="44" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                        <TextBlock Text="BACK TO PAYMENT"
+                                   FontSize="30" FontWeight="Bold" LetterSpacing="3"
+                                   Foreground="#A3FF00" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- Step -->
+                <TextBlock Text="STEP 04 / WALLET LOGIN"
+                           Margin="0,24,0,0"
+                           FontSize="26" FontWeight="Bold" LetterSpacing="5"
+                           Foreground="#A3FF00"/>
+
+                <!-- Title -->
+                <StackPanel Margin="0,16,0,0" Spacing="-8">
+                    <TextBlock Text="LOGIN TO"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="96" FontWeight="Black"
+                               Foreground="#F2F5EF"/>
+                    <TextBlock Text="YOUR WALLET"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="96" FontWeight="Black"
+                               Foreground="#A3FF00"/>
+                </StackPanel>
+
+                <TextBlock Text="Log in to pay for your shakes."
+                           Margin="0,14,0,0"
+                           FontSize="32" Foreground="#B8C2B0"/>
+
+                <!-- Login card -->
+                <Border Margin="0,24,0,0"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="44" Padding="48,32,48,32">
+                    <StackPanel Spacing="0">
+
+                        <!-- Card title -->
+                        <StackPanel Orientation="Horizontal" Spacing="28">
+                            <Border Width="96" Height="96" CornerRadius="26"
+                                    Background="#1B2815" VerticalAlignment="Center">
+                                <Panel Width="50" Height="44"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Border BorderBrush="#0F1A10" BorderThickness="4"
+                                            CornerRadius="8"/>
+                                    <Border Width="18" Height="16" Margin="0,0,-2,0"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                                            BorderBrush="#0F1A10" BorderThickness="4"
+                                            CornerRadius="5" Background="#1B2815"/>
+                                </Panel>
+                            </Border>
+                            <TextBlock Text="Wallet login"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="50" FontWeight="Black" Foreground="#F2F5EF"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Phone number -->
+                        <TextBlock Text="Phone number"
+                                   Margin="0,32,0,12"
+                                   FontSize="28" FontWeight="Bold" Foreground="#B8C2B0"/>
+
+                        <Border Height="96" CornerRadius="24"
+                                Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                            <Grid ColumnDefinitions="Auto,Auto,*">
+                                <TextBlock Text="+91" FontSize="32" Foreground="#F2F5EF"
+                                           Margin="32,0,28,0" VerticalAlignment="Center"/>
+                                <Border Grid.Column="1" Width="2" Margin="0,20"
+                                        Background="#1A2118"/>
+                                <TextBox x:Name="PhoneBox" Grid.Column="2"
+                                         Classes="plain"
+                                         PlaceholderText="Enter phone number"
+                                         MaxLength="10"
+                                         FontSize="32"
+                                         Margin="28,0,20,0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Password -->
+                        <TextBlock Text="Password"
+                                   Margin="0,24,0,12"
+                                   FontSize="28" FontWeight="Bold" Foreground="#B8C2B0"/>
+
+                        <Border Height="96" CornerRadius="24"
+                                Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBox x:Name="PinBox"
+                                         Classes="plain"
+                                         PasswordChar="●"
+                                         FontSize="32"
+                                         Margin="32,0,10,0"/>
+
+                                <Button x:Name="EyeButton" Grid.Column="1" Classes="link"
+                                        Width="96" Height="96">
+                                    <Panel Width="46" Height="46"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Path Data="M2,23 Q23,2 44,23 Q23,44 2,23 Z"
+                                              Stroke="#B8C2B0" StrokeThickness="3.5"
+                                              StrokeJoin="Round"/>
+                                        <Ellipse Width="14" Height="14" Fill="#B8C2B0"/>
+                                        <Line x:Name="EyeSlash"
+                                              StartPoint="5,41" EndPoint="41,5"
+                                              Stroke="#B8C2B0" StrokeThickness="3.5"
+                                              StrokeLineCap="Round"/>
+                                    </Panel>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- hint + forgot password -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,24,0,0">
+                            <TextBlock Text="Enter your password"
+                                       FontSize="29" Foreground="#B8C2B0"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="ForgotPinButton" Grid.Column="1" Classes="link">
+                                <TextBlock Text="Forgot password?"
+                                           FontSize="31" FontWeight="Bold"
+                                           Foreground="#A3FF00"
+                                           TextDecorations="Underline"/>
+                            </Button>
+                        </Grid>
+
+                        <!-- message line -->
+                        <TextBlock x:Name="StatusText"
+                                   Margin="0,20,0,0" MinHeight="40"
+                                   FontSize="28" FontWeight="SemiBold"
+                                   Foreground="#C0392B" TextWrapping="Wrap"/>
+
+                        <!-- FLOATING UNHIDE KEYPAD BUTTON -->
+                        <Button x:Name="KeypadUnhideButton"
+                                IsVisible="False"
+                                Classes="memberKeypadNav"
+                                Height="54"
+                                Width="240"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Content="KEYPAD ▴"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,16"
+                                Click="KeypadUnhide_Click"/>
+
+                        <!-- ON-SCREEN TOUCH NUMERIC KEYPAD WITH WATERMARK BACKGROUND -->
+                        <Border x:Name="KeypadBorder"
+                                IsVisible="False"
+                                Margin="0,20,0,16"
+                                Background="#CC0F1A10"
+                                BorderBrush="#2F5D12"
+                                BorderThickness="2"
+                                CornerRadius="28"
+                                Padding="30,20">
+                            <Grid>
+                                <!-- GYMLO LOGO WATERMARK BACKGROUND -->
+                                <Image Source="/Assets/Image/GymloLogo.png"
+                                       Opacity="0.22"
+                                       Width="520"
+                                       Height="300"
+                                       Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"/>
+
+                                <StackPanel Spacing="12">
+                                    <!-- ACTIVE FIELD INDICATOR -->
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <TextBlock Text="INPUT:"
+                                                       FontSize="22" FontWeight="Bold"
+                                                       Foreground="#A3FF00"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ActiveFieldLabel"
+                                                       Text="PHONE NUMBER"
+                                                       FontSize="22" FontWeight="Black"
+                                                       Foreground="#FFFFFF"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <Button x:Name="LoginKeypadHeightButton"
+                                                Grid.Column="1"
+                                                Classes="memberKeypadNav"
+                                                Width="126" Height="56"
+                                                Margin="0,0,6,0"
+                                                Content="SIZE: NORM"
+                                                Click="LoginKeypadHeight_Click"/>
+
+                                        <Button x:Name="LoginKeypadModeButton"
+                                                Grid.Column="2"
+                                                Classes="memberKeypadNav"
+                                                Width="80" Height="56"
+                                                Margin="0,0,6,0"
+                                                Content="ABC"
+                                                Click="LoginKeypadMode_Click"/>
+
+                                        <Button x:Name="PrevFieldButton"
+                                                Grid.Column="3"
+                                                Classes="memberKeypadNav"
+                                                Width="72" Height="56"
+                                                Margin="0,0,6,0"
+                                                Content="◀"
+                                                Click="PrevField_Click"/>
+
+                                        <Button x:Name="NextFieldButton"
+                                                Grid.Column="4"
+                                                Classes="memberKeypadNav"
+                                                Width="72" Height="56"
+                                                Margin="0,0,6,0"
+                                                Content="▶"
+                                                Click="NextField_Click"/>
+
+                                        <Button x:Name="ClearFieldButton"
+                                                Grid.Column="5"
+                                                Classes="memberKeypadAction"
+                                                Width="80" Height="56"
+                                                Margin="0,0,6,0"
+                                                Content="CLR"
+                                                Click="KeypadClear_Click"/>
+
+                                        <Button x:Name="KeypadHideButton"
+                                                Grid.Column="6"
+                                                Classes="keypadDone"
+                                                Width="100" Height="56"
+                                                Content="DONE ▾"
+                                                Click="KeypadHide_Click"/>
+                                    </Grid>
+
+                                    <!-- NUMERIC KEYPAD (PHONE) -->
+                                    <Grid x:Name="LoginKeypadGrid"
+                                          Height="390"
+                                          RowDefinitions="*,*,*,*"
+                                          ColumnDefinitions="*,*,*"
+                                          RowSpacing="14"
+                                          ColumnSpacing="16">
+                                        <Button Grid.Row="0" Grid.Column="0" Content="1" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="1"/>
+                                        <Button Grid.Row="0" Grid.Column="1" Content="2" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="2"/>
+                                        <Button Grid.Row="0" Grid.Column="2" Content="3" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="3"/>
+
+                                        <Button Grid.Row="1" Grid.Column="0" Content="4" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="4"/>
+                                        <Button Grid.Row="1" Grid.Column="1" Content="5" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="5"/>
+                                        <Button Grid.Row="1" Grid.Column="2" Content="6" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="6"/>
+
+                                        <Button Grid.Row="2" Grid.Column="0" Content="7" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="7"/>
+                                        <Button Grid.Row="2" Grid.Column="1" Content="8" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="8"/>
+                                        <Button Grid.Row="2" Grid.Column="2" Content="9" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="9"/>
+
+                                        <Button Grid.Row="3" Grid.Column="0" Content="SWITCH" Classes="memberKeypadNav" Click="NextField_Click"/>
+                                        <Button Grid.Row="3" Grid.Column="1" Content="0" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="0"/>
+                                        <Button Grid.Row="3" Grid.Column="2" Content="⌫" Classes="memberKeypadAction" Click="KeypadBackspace_Click"/>
+                                    </Grid>
+
+                                    <!-- QWERTY ALPHABET + NUMBERS KEYPAD (PASSWORD) -->
+                                    <Grid x:Name="LoginQwertyGrid" IsVisible="False" Height="390" RowDefinitions="*,*,*,*,*" RowSpacing="8">
+                                        <!-- Row 0: Numbers -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="1" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content="2" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="3" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="3" Content="4" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="5" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="5" Content="6" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="6" Content="7" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="7" Content="8" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="9" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="9" Content="0" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 1: Q - P -->
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button x:Name="LoginKeyQ" Grid.Column="0" Content="q" Tag="q" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyW" Grid.Column="1" Content="w" Tag="w" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyE" Grid.Column="2" Content="e" Tag="e" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyR" Grid.Column="3" Content="r" Tag="r" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyT" Grid.Column="4" Content="t" Tag="t" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyY" Grid.Column="5" Content="y" Tag="y" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyU" Grid.Column="6" Content="u" Tag="u" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyI" Grid.Column="7" Content="i" Tag="i" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyO" Grid.Column="8" Content="o" Tag="o" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyP" Grid.Column="9" Content="p" Tag="p" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 2: A - L -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*,*,*,*" ColumnSpacing="6" Margin="16,0,16,0">
+                                            <Button x:Name="LoginKeyA" Grid.Column="0" Content="a" Tag="a" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyS" Grid.Column="1" Content="s" Tag="s" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyD" Grid.Column="2" Content="d" Tag="d" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyF" Grid.Column="3" Content="f" Tag="f" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyG" Grid.Column="4" Content="g" Tag="g" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyH" Grid.Column="5" Content="h" Tag="h" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyJ" Grid.Column="6" Content="j" Tag="j" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyK" Grid.Column="7" Content="k" Tag="k" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyL" Grid.Column="8" Content="l" Tag="l" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 3: CAPS, Z - M, Backspace -->
+                                        <Grid Grid.Row="3" ColumnDefinitions="1.2*,*,*,*,*,*,*,*,1.2*" ColumnSpacing="6">
+                                            <Button x:Name="LoginCapsButton" Grid.Column="0" Content="caps" Classes="qwertyAction" Click="CreateKeypadCaps_Click"/>
+                                            <Button x:Name="LoginKeyZ" Grid.Column="1" Content="z" Tag="z" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyX" Grid.Column="2" Content="x" Tag="x" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyC" Grid.Column="3" Content="c" Tag="c" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyV" Grid.Column="4" Content="v" Tag="v" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyB" Grid.Column="5" Content="b" Tag="b" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyN" Grid.Column="6" Content="n" Tag="n" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="LoginKeyM" Grid.Column="7" Content="m" Tag="m" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="⌫" Classes="qwertyAction" Click="KeypadBackspace_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 4: @, #, _, ., -, CLR -->
+                                        <Grid Grid.Row="4" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="@" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content="#" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="_" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="3" Content="." Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="-" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="5" Content="CLR" Classes="qwertyAction" Click="KeypadClear_Click"/>
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- LOGIN & CONTINUE -->
+                        <Button x:Name="LoginButton" Classes="pill"
+                                Margin="0,14,0,0" Height="120"
+                                HorizontalAlignment="Stretch"
+                                Background="#A3FF00" BorderBrush="#A3FF00" BorderThickness="2">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,0,50,0">
+                                <TextBlock Text="LOGIN &amp; CONTINUE"
+                                           HorizontalAlignment="Center"
+                                           FontFamily="Arial Black, Arial"
+                                           FontSize="38" FontWeight="Black"
+                                           Foreground="#080A08" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="→" FontSize="52"
+                                           Foreground="#080A08" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+
+                        <!-- secure note -->
+                        <StackPanel Orientation="Horizontal" Spacing="18"
+                                    HorizontalAlignment="Center" Margin="0,20,0,0">
+                            <Panel Width="32" Height="40" VerticalAlignment="Center">
+                                <Path Data="M7,19 L7,13 A9,9 0 0 1 25,13 L25,19"
+                                      Stroke="#B8C2B0" StrokeThickness="4"/>
+                                <Border Width="32" Height="24" CornerRadius="5"
+                                        Background="#35442A" VerticalAlignment="Bottom"/>
+                            </Panel>
+                            <TextBlock Text="Your wallet details are secure."
+                                       FontSize="28" Foreground="#B8C2B0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Create wallet -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                            Spacing="10" Margin="0,30,0,0">
+                    <TextBlock Text="New to GYMLO?" FontSize="32" Foreground="#B8C2B0"
+                               VerticalAlignment="Center"/>
+                    <Button x:Name="CreateWalletButton" Classes="link">
+                        <TextBlock Text="Create wallet" FontSize="32" FontWeight="Bold"
+                                   Foreground="#A3FF00"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- Footer note -->
+                <TextBlock Text="PROTOTYPE CHECKOUT / NO LIVE CHARGES OR DISPENSING"
+                           Margin="0,26,0,0"
+                           FontSize="24" Foreground="#B8C2B0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- ============ POPUP 1: CREATE WALLET ============ -->
+            <Grid x:Name="CreateOverlay" Grid.RowSpan="2"
+                  Background="#B3000000" IsVisible="False">
+                <Border Width="980"
+                        MinHeight="1520"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="48" Padding="54,40,54,44">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+
+                        <!-- title + X cancel icon on right side -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                            <TextBlock Grid.Column="0" Text="Create wallet"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="52" FontWeight="Black" Foreground="#F2F5EF"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="CreateCloseButton" Grid.Column="1" Classes="link"
+                                    Width="88" Height="88"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock Text="✕" FontSize="48" FontWeight="Bold"
+                                           Foreground="#B8C2B0"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+
+                        <!-- Email -->
+                        <StackPanel Grid.Row="1">
+                            <TextBlock Text="Email"
+                                       Margin="0,14,0,8"
+                                       FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                            <Border Height="94" CornerRadius="22"
+                                    Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                <TextBox x:Name="NewEmailBox" Classes="plain"
+                                         PlaceholderText="Enter email address"
+                                         FontSize="28" Margin="28,0,20,0"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Phone -->
+                        <StackPanel Grid.Row="2">
+                            <TextBlock Text="Phone number"
+                                       Margin="0,16,0,8"
+                                       FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                            <Border Height="94" CornerRadius="22"
+                                    Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                <Grid ColumnDefinitions="Auto,Auto,*">
+                                    <TextBlock Text="+91" FontSize="28" Foreground="#F2F5EF"
+                                               Margin="28,0,24,0" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Width="2" Margin="0,18"
+                                            Background="#1A2118"/>
+                                    <TextBox x:Name="NewPhoneBox" Grid.Column="2" Classes="plain"
+                                             PlaceholderText="Enter phone number"
+                                             MaxLength="10" FontSize="28"
+                                             Margin="24,0,20,0"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Password -->
+                        <StackPanel Grid.Row="3">
+                            <TextBlock Text="Create password"
+                                       Margin="0,16,0,8"
+                                       FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                            <Border Height="94" CornerRadius="22"
+                                    Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                <TextBox x:Name="NewPinBox" Classes="plain"
+                                         PasswordChar="●"
+                                         FontSize="28" Margin="28,0,20,0"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- validation message -->
+                        <TextBlock x:Name="CreateStatusText" Grid.Row="4"
+                                   Margin="0,8,0,2" MinHeight="30"
+                                   FontSize="22" FontWeight="SemiBold"
+                                   Foreground="#C0392B" TextWrapping="Wrap"/>
+
+                        <!-- FLOATING UNHIDE KEYPAD BUTTON IN CREATE WALLET OVERLAY -->
+                        <Button x:Name="CreateKeypadUnhideButton"
+                                Grid.Row="5"
+                                IsVisible="False"
+                                Classes="memberKeypadNav"
+                                Height="52"
+                                Width="220"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Content="KEYPAD ▴"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,14"
+                                Click="CreateKeypadUnhide_Click"/>
+
+                        <!-- TALL KEYPAD IN CREATE WALLET OVERLAY (NUMERIC & QWERTY) -->
+                        <Border x:Name="CreateKeypadBorder" Grid.Row="5"
+                                IsVisible="False"
+                                Margin="0,10,0,14"
+                                Background="#CC0F1A10"
+                                BorderBrush="#2F5D12"
+                                BorderThickness="2"
+                                CornerRadius="26"
+                                Padding="20,18">
+                            <Grid>
+                                <!-- GYMLO LOGO WATERMARK BACKGROUND -->
+                                <Image Source="/Assets/Image/GymloLogo.png"
+                                       Opacity="0.18"
+                                       Width="460"
+                                       Height="240"
+                                       Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"/>
+
+                                <StackPanel Spacing="10">
+                                    <!-- TOOLBAR -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+                                        <TextBlock Text="INPUT:" FontSize="22" FontWeight="Bold" Foreground="#A3FF00" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock x:Name="CreateActiveFieldLabel" Grid.Column="1" Text="EMAIL" FontSize="22" FontWeight="Black" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        <Button x:Name="CreateKeypadHeightButton" Grid.Column="2" Classes="memberKeypadNav" Width="118" Height="52" Margin="0,0,6,0" Content="SIZE: TALL" Click="CreateKeypadHeight_Click"/>
+                                        <Button x:Name="CreateKeypadModeButton" Grid.Column="3" Classes="memberKeypadNav" Width="88" Height="52" Margin="0,0,6,0" Content="123" Click="CreateKeypadMode_Click"/>
+                                        <Button Grid.Column="4" Classes="memberKeypadNav" Width="72" Height="52" Margin="0,0,6,0" Content="◀" Click="CreatePrevField_Click"/>
+                                        <Button Grid.Column="5" Classes="memberKeypadNav" Width="72" Height="52" Margin="0,0,6,0" Content="▶" Click="CreateNextField_Click"/>
+                                        <Button Grid.Column="6" Classes="keypadDone" Width="105" Height="52" Content="DONE ▾" Click="CreateKeypadHide_Click"/>
+                                    </Grid>
+
+                                    <!-- MODE 1: NUMERIC KEYPAD -->
+                                    <Grid x:Name="CreateNumericGrid" IsVisible="False"
+                                          Height="480"
+                                          RowDefinitions="*,*,*,*"
+                                          ColumnDefinitions="*,*,*"
+                                          RowSpacing="10"
+                                          ColumnSpacing="12">
+                                        <Button Grid.Row="0" Grid.Column="0" Content="1" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="1"/>
+                                        <Button Grid.Row="0" Grid.Column="1" Content="2" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="2"/>
+                                        <Button Grid.Row="0" Grid.Column="2" Content="3" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="3"/>
+
+                                        <Button Grid.Row="1" Grid.Column="0" Content="4" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="4"/>
+                                        <Button Grid.Row="1" Grid.Column="1" Content="5" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="5"/>
+                                        <Button Grid.Row="1" Grid.Column="2" Content="6" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="6"/>
+
+                                        <Button Grid.Row="2" Grid.Column="0" Content="7" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="7"/>
+                                        <Button Grid.Row="2" Grid.Column="1" Content="8" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="8"/>
+                                        <Button Grid.Row="2" Grid.Column="2" Content="9" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="9"/>
+
+                                        <Button Grid.Row="3" Grid.Column="0" Content="CLR" Classes="memberKeypadAction" Click="KeypadClear_Click"/>
+                                        <Button Grid.Row="3" Grid.Column="1" Content="0" Classes="memberKeypadDigit" Click="KeypadDigit_Click" Tag="0"/>
+                                        <Button Grid.Row="3" Grid.Column="2" Content="⌫" Classes="memberKeypadAction" Click="KeypadBackspace_Click"/>
+                                    </Grid>
+
+                                    <!-- MODE 2: QWERTY KEYPAD -->
+                                    <Grid x:Name="CreateQwertyGrid" IsVisible="True" Height="480" RowDefinitions="*,*,*,*,*" RowSpacing="8">
+                                        <!-- Row 0: Numbers -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="1" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content="2" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="3" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="3" Content="4" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="5" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="5" Content="6" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="6" Content="7" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="7" Content="8" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="9" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="9" Content="0" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 1: Q - P -->
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button x:Name="CreateKeyQ" Grid.Column="0" Content="q" Tag="q" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyW" Grid.Column="1" Content="w" Tag="w" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyE" Grid.Column="2" Content="e" Tag="e" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyR" Grid.Column="3" Content="r" Tag="r" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyT" Grid.Column="4" Content="t" Tag="t" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyY" Grid.Column="5" Content="y" Tag="y" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyU" Grid.Column="6" Content="u" Tag="u" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyI" Grid.Column="7" Content="i" Tag="i" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyO" Grid.Column="8" Content="o" Tag="o" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyP" Grid.Column="9" Content="p" Tag="p" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 2: A - L -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*,*,*,*" ColumnSpacing="6" Margin="16,0,16,0">
+                                            <Button x:Name="CreateKeyA" Grid.Column="0" Content="a" Tag="a" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyS" Grid.Column="1" Content="s" Tag="s" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyD" Grid.Column="2" Content="d" Tag="d" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyF" Grid.Column="3" Content="f" Tag="f" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyG" Grid.Column="4" Content="g" Tag="g" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyH" Grid.Column="5" Content="h" Tag="h" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyJ" Grid.Column="6" Content="j" Tag="j" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyK" Grid.Column="7" Content="k" Tag="k" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyL" Grid.Column="8" Content="l" Tag="l" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 3: CAPS, Z - M, Backspace -->
+                                        <Grid Grid.Row="3" ColumnDefinitions="1.2*,*,*,*,*,*,*,*,1.2*" ColumnSpacing="6">
+                                            <Button x:Name="CreateCapsButton" Grid.Column="0" Content="CAPS" Classes="qwertyAction" Click="CreateKeypadCaps_Click"/>
+                                            <Button x:Name="CreateKeyZ" Grid.Column="1" Content="z" Tag="z" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyX" Grid.Column="2" Content="x" Tag="x" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyC" Grid.Column="3" Content="c" Tag="c" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyV" Grid.Column="4" Content="v" Tag="v" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyB" Grid.Column="5" Content="b" Tag="b" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyN" Grid.Column="6" Content="n" Tag="n" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="CreateKeyM" Grid.Column="7" Content="m" Tag="m" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="⌫" Classes="qwertyAction" Click="KeypadBackspace_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 4: @, .com, SPACE, ., CLR -->
+                                        <Grid Grid.Row="4" ColumnDefinitions="0.9*,1.2*,2.4*,0.7*,0.9*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="@" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content=".com" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="␣  SPACE" Classes="qwertyKey" Click="KeypadSpace_Click"/>
+                                            <Button Grid.Column="3" Content="." Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="CLR" Classes="qwertyAction" Click="KeypadClear_Click"/>
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Flexible spacer row (absorbs remaining height) -->
+                        <Panel Grid.Row="6" MinHeight="10"/>
+
+                        <!-- CREATE button -->
+                        <Button x:Name="CreateSubmitButton" Grid.Row="7" Classes="pill"
+                                Margin="0,10,0,0" Height="118"
+                                Background="#A3FF00" BorderBrush="#A3FF00" BorderThickness="2">
+                            <TextBlock Text="CREATE WALLET"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="38" FontWeight="Black"
+                                       Foreground="#080A08" VerticalAlignment="Center"/>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ============ POPUP 2: RESET PASSWORD ============ -->
+            <Grid x:Name="ResetOverlay" Grid.RowSpan="2"
+                  Background="#B3000000" IsVisible="False">
+                <Border Width="980"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="48" Padding="54,40,54,44">
+                    <StackPanel Spacing="18">
+
+                        <!-- title + X cancel icon on right side -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                            <TextBlock Grid.Column="0" Text="Reset password"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="52" FontWeight="Black" Foreground="#F2F5EF"
+                                       VerticalAlignment="Center"/>
+                            <Button x:Name="ResetCloseButton" Grid.Column="1" Classes="link"
+                                    Width="88" Height="88"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <TextBlock Text="✕" FontSize="48" FontWeight="Bold"
+                                           Foreground="#B8C2B0"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+
+                        <TextBlock Text="Enter your registered email address to receive a password reset link."
+                                   FontSize="26" Foreground="#B8C2B0" TextWrapping="Wrap"/>
+
+                        <!-- Registered Email -->
+                        <StackPanel>
+                            <TextBlock Text="Registered email"
+                                       Margin="0,8,0,8"
+                                       FontSize="26" FontWeight="Bold" Foreground="#B8C2B0"/>
+                            <Border Height="94" CornerRadius="22"
+                                    Background="#111711" BorderBrush="#35442A" BorderThickness="2">
+                                <TextBox x:Name="ResetEmailBox" Classes="plain"
+                                         PlaceholderText="Enter registered email"
+                                         FontSize="28" Margin="28,0,20,0"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- validation / API status message -->
+                        <TextBlock x:Name="ResetStatusText"
+                                   Margin="0,4,0,0" MinHeight="38"
+                                   FontSize="26" FontWeight="SemiBold"
+                                   Foreground="#C0392B" TextWrapping="Wrap"/>
+
+                        <!-- 1-minute resend countdown & resend link -->
+                        <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,4">
+                            <TextBlock x:Name="ResetCountdownText"
+                                       IsVisible="False"
+                                       Text="Didn't receive the link? Resend in 01:00"
+                                       FontSize="24" FontWeight="SemiBold"
+                                       Foreground="#B8C2B0" VerticalAlignment="Center"/>
+                            <Button x:Name="ResetResendButton"
+                                    IsVisible="False"
+                                    Classes="link"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="Resend link"
+                                           FontSize="26" FontWeight="Bold"
+                                           Foreground="#A3FF00"
+                                           TextDecorations="Underline"/>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- FLOATING UNHIDE KEYPAD BUTTON -->
+                        <Button x:Name="ResetKeypadUnhideButton"
+                                IsVisible="False"
+                                Classes="memberKeypadNav"
+                                Height="52"
+                                Width="220"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Content="KEYPAD ▴"
+                                HorizontalAlignment="Center"
+                                Click="ResetKeypadUnhide_Click"/>
+
+                        <!-- QWERTY KEYPAD FOR EMAIL -->
+                        <Border x:Name="ResetKeypadBorder"
+                                IsVisible="False"
+                                Background="#CC0F1A10"
+                                BorderBrush="#2F5D12"
+                                BorderThickness="2"
+                                CornerRadius="26"
+                                Padding="20,18">
+                            <Grid>
+                                <Image Source="/Assets/Image/GymloLogo.png"
+                                       Opacity="0.18"
+                                       Width="460"
+                                       Height="240"
+                                       Stretch="Uniform"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"/>
+
+                                <StackPanel Spacing="10">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+                                        <TextBlock Text="INPUT:" FontSize="22" FontWeight="Bold" Foreground="#A3FF00" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Grid.Column="1" Text="REGISTERED EMAIL" FontSize="22" FontWeight="Black" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="2" Classes="keypadDone" Width="105" Height="52" Content="DONE ▾" Click="ResetKeypadHide_Click"/>
+                                    </Grid>
+
+                                    <Grid Height="440" RowDefinitions="*,*,*,*,*" RowSpacing="8">
+                                        <!-- Row 0: Numbers -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="1" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content="2" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="3" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="3" Content="4" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="5" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="5" Content="6" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="6" Content="7" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="7" Content="8" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="9" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="9" Content="0" Classes="qwertyNum" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 1: Q - P -->
+                                        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" ColumnSpacing="6">
+                                            <Button x:Name="ResetKeyQ" Grid.Column="0" Content="q" Tag="q" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyW" Grid.Column="1" Content="w" Tag="w" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyE" Grid.Column="2" Content="e" Tag="e" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyR" Grid.Column="3" Content="r" Tag="r" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyT" Grid.Column="4" Content="t" Tag="t" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyY" Grid.Column="5" Content="y" Tag="y" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyU" Grid.Column="6" Content="u" Tag="u" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyI" Grid.Column="7" Content="i" Tag="i" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyO" Grid.Column="8" Content="o" Tag="o" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyP" Grid.Column="9" Content="p" Tag="p" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 2: A - L -->
+                                        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*,*,*,*,*" ColumnSpacing="6" Margin="16,0,16,0">
+                                            <Button x:Name="ResetKeyA" Grid.Column="0" Content="a" Tag="a" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyS" Grid.Column="1" Content="s" Tag="s" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyD" Grid.Column="2" Content="d" Tag="d" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyF" Grid.Column="3" Content="f" Tag="f" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyG" Grid.Column="4" Content="g" Tag="g" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyH" Grid.Column="5" Content="h" Tag="h" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyJ" Grid.Column="6" Content="j" Tag="j" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyK" Grid.Column="7" Content="k" Tag="k" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyL" Grid.Column="8" Content="l" Tag="l" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 3: CAPS, Z - M, Backspace -->
+                                        <Grid Grid.Row="3" ColumnDefinitions="1.2*,*,*,*,*,*,*,*,1.2*" ColumnSpacing="6">
+                                            <Button x:Name="ResetCapsButton" Grid.Column="0" Content="caps" Classes="qwertyAction" Click="CreateKeypadCaps_Click"/>
+                                            <Button x:Name="ResetKeyZ" Grid.Column="1" Content="z" Tag="z" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyX" Grid.Column="2" Content="x" Tag="x" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyC" Grid.Column="3" Content="c" Tag="c" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyV" Grid.Column="4" Content="v" Tag="v" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyB" Grid.Column="5" Content="b" Tag="b" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyN" Grid.Column="6" Content="n" Tag="n" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button x:Name="ResetKeyM" Grid.Column="7" Content="m" Tag="m" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="8" Content="⌫" Classes="qwertyAction" Click="KeypadBackspace_Click"/>
+                                        </Grid>
+
+                                        <!-- Row 4: @, .com, _, ., CLR -->
+                                        <Grid Grid.Row="4" ColumnDefinitions="0.9*,1.2*,2.4*,0.7*,0.9*" ColumnSpacing="6">
+                                            <Button Grid.Column="0" Content="@" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="1" Content=".com" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="2" Content="_" Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="3" Content="." Classes="qwertyKey" Click="QwertyKey_Click"/>
+                                            <Button Grid.Column="4" Content="CLR" Classes="qwertyAction" Click="KeypadClear_Click"/>
+                                        </Grid>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- RESET PASSWORD button -->
+                        <Button x:Name="ResetSubmitButton" Classes="pill"
+                                Margin="0,6,0,0" Height="112"
+                                Background="#A3FF00" BorderBrush="#A3FF00" BorderThickness="2">
+                            <TextBlock Text="RESET PASSWORD"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="Arial Black, Arial"
+                                       FontSize="36" FontWeight="Black"
+                                       Foreground="#080A08" VerticalAlignment="Center"/>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ============ POPUP 3: SUCCESS / FAILED ============ -->
+            <Grid x:Name="ResultOverlay" Grid.RowSpan="2"
+                  Background="#B3000000" IsVisible="False">
+                <Border Width="800"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="#111711" BorderBrush="#35442A" BorderThickness="2"
+                        CornerRadius="56" Padding="56,30,56,56">
+                    <StackPanel>
+
+                        <!-- X on top -->
+                        <Button x:Name="ResultCloseButton" Classes="link"
+                                HorizontalAlignment="Right" Width="100" Height="100">
+                            <TextBlock Text="✕" FontSize="52" FontWeight="Bold"
+                                       Foreground="#B8C2B0"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <Border x:Name="ResultIconBox" Width="160" Height="160" CornerRadius="80"
+                                Background="#A3FF00" HorizontalAlignment="Center">
+                            <TextBlock x:Name="ResultIcon" Text="✓" FontSize="96" FontWeight="Black"
+                                       Foreground="#FFFFFF"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <TextBlock x:Name="ResultTitle" Text="SUCCESS"
+                                   Margin="0,36,0,0"
+                                   FontFamily="Arial Black, Arial"
+                                   FontSize="64" FontWeight="Black" Foreground="#F2F5EF"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock x:Name="ResultMessage" Text=""
+                                   Margin="0,20,0,0"
+                                   FontSize="36" Foreground="#B8C2B0"
+                                   TextWrapping="Wrap" TextAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+
+                        <TextBlock Text="This closes automatically in 2 seconds"
+                                   Margin="0,36,0,0"
+                                   FontSize="24" Foreground="#B8C2B0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </Viewbox>
+</UserControl>

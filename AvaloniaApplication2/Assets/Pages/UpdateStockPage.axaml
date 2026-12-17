@@ -1,0 +1,484 @@
+﻿<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignWidth="1080"
+              d:DesignHeight="1920"
+    x:Class="AvaloniaApplication2.Assets.Pages.UpdateStockPage"
+    Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- One stock row: rounded tile -->
+        <Style Selector="Border.stockRow">
+            <Setter Property="Height" Value="76"/>
+            <Setter Property="Background" Value="#111711"/>
+            <Setter Property="BorderBrush" Value="#35442A"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="20"/>
+        </Style>
+
+        <!-- Item name inside a row -->
+        <Style Selector="TextBlock.rowLabel">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="LetterSpacing" Value="0.5"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="24,0,0,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <!-- Quantity box -->
+        <Style Selector="TextBox.stockBox">
+            <Setter Property="Width" Value="180"/>
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="FontSize" Value="26"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,16,0"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="CaretBrush" Value="#4A6B2A"/>
+            <Setter Property="SelectionBrush" Value="#A3FF00"/>
+            <Setter Property="SelectionForegroundBrush" Value="#F2F5EF"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="TextBox.stockBox /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#080A08"/>
+            <Setter Property="BorderBrush" Value="#35442A"/>
+        </Style>
+        <Style Selector="TextBox.stockBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#080A08"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+        </Style>
+        <Style Selector="TextBox.stockBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="#111711"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+        </Style>
+
+        <!-- Buttons: same colors on hover / press -->
+        <Style Selector="Button.save /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="CornerRadius" Value="28"/>
+        </Style>
+        <Style Selector="Button.save:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#C8F67F"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+        <Style Selector="Button.save:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3DE48"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+        <Style Selector="Button.save:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1A2118"/>
+            <Setter Property="Foreground" Value="#B8C2B0"/>
+        </Style>
+
+        <Style Selector="Button.back /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#111711"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="BorderBrush" Value="#35442A"/>
+            <Setter Property="BorderThickness" Value="2.5"/>
+            <Setter Property="CornerRadius" Value="28"/>
+        </Style>
+        <Style Selector="Button.back:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#172216"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+        </Style>
+        <Style Selector="Button.back:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#1B2815"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <!-- STOCK KEYPAD STYLES -->
+        <Style Selector="Button.stockKeypadDigit">
+            <Setter Property="Height" Value="74"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="34"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Background" Value="#CC192E1B"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#2E5230"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.stockKeypadDigit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E6254A28"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.stockKeypadDigit:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.stockKeypadAction">
+            <Setter Property="Height" Value="74"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Background" Value="#CC2B3828"/>
+            <Setter Property="Foreground" Value="#FF9E9E"/>
+            <Setter Property="BorderBrush" Value="#523B2E"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.stockKeypadAction:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E63F2828"/>
+            <Setter Property="BorderBrush" Value="#FF7A7A"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.stockKeypadAction:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF7A7A"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+        <Style Selector="Button.stockKeypadNav">
+            <Setter Property="Height" Value="84"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Background" Value="#CC1F3A22"/>
+            <Setter Property="Foreground" Value="#A3FF00"/>
+            <Setter Property="BorderBrush" Value="#3D6E3F"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Focusable" Value="False"/>
+        </Style>
+        <Style Selector="Button.stockKeypadNav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E62C5430"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Button.stockKeypadNav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Same tall portrait panel as the other pages -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920" Background="#080A08">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Heading -->
+            <StackPanel Grid.Row="0" Margin="60,60,60,20">
+                <TextBlock Text="AVAILABLE"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="96" FontWeight="Black"
+                           Foreground="#F2F5EF"/>
+
+                <TextBlock Text="STOCK"
+                           FontFamily="Arial Black, Arial"
+                           FontSize="96" FontWeight="Black"
+                           Foreground="#A3FF00"
+                           Margin="0,-14,0,0"/>
+
+                <TextBlock Text="Update quantity by item."
+                           FontSize="26"
+                           Foreground="#B8C2B0"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <!-- Stock list -->
+            <ScrollViewer Grid.Row="1" Margin="60,0,60,0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+
+                    <!-- Column titles -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="24,0,24,4">
+                        <TextBlock Text="CANISTER / ITEM"
+                                   FontSize="20" FontWeight="Bold"
+                                   LetterSpacing="4"
+                                   Foreground="#A3FF00"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="QUANTITY"
+                                   FontSize="20" FontWeight="Bold"
+                                   LetterSpacing="4"
+                                   Foreground="#A3FF00"/>
+                    </Grid>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel0" Classes="rowLabel" Text="Canister 1_milk"/>
+                            <TextBox x:Name="MilkStockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel1" Classes="rowLabel" Text="Canister 2 _Whey Protein_RichChocolate"/>
+                            <TextBox x:Name="Drink1StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel2" Classes="rowLabel" Text="Canister 3 _Whey Protein _VanillaCream"/>
+                            <TextBox x:Name="Drink2StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel3" Classes="rowLabel" Text="Canister 4 _Whey Protein_BlueTokaiCoffe"/>
+                            <TextBox x:Name="Drink3StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel4" Classes="rowLabel" Text="Canister 5 _Whey Protein_ChocolateHazelnut"/>
+                            <TextBox x:Name="Drink4StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel5" Classes="rowLabel" Text="Canister 6 _PreWorkout"/>
+                            <TextBox x:Name="Drink5StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel6" Classes="rowLabel" Text="Canister 7 _Creatine"/>
+                            <TextBox x:Name="Drink6StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Classes="stockRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="StockLabel7" Classes="rowLabel" Text="Canister 8 _YeastProtein"/>
+                            <TextBox x:Name="Drink7StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Unused canister slot kept for compatibility -->
+                    <Border Classes="stockRow" IsVisible="False">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="rowLabel" Text="Canister (Unused)"/>
+                            <TextBox x:Name="Drink8StockBox" Grid.Column="1" Classes="stockBox"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- FLOATING UNHIDE KEYPAD BUTTON -->
+            <Button x:Name="KeypadUnhideButton"
+                    Grid.RowSpan="3"
+                    IsVisible="False"
+                    Classes="stockKeypadNav"
+                    Height="54"
+                    Width="240"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Content="KEYPAD ▴"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,24"
+                    Click="KeypadUnhide_Click"/>
+
+            <!-- ON-SCREEN TOUCH NUMERIC KEYPAD WITH WATERMARK BACKGROUND -->
+            <Border x:Name="KeypadBorder"
+                    Grid.RowSpan="3"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Center"
+                    Width="1000"
+                    IsVisible="False"
+                    Margin="0,0,0,20"
+                    Background="#F00D180E"
+                    BorderBrush="#386B16"
+                    BorderThickness="2"
+                    CornerRadius="24"
+                    Padding="24,14"
+                    BoxShadow="0 14 36 0 #99000000"
+                    RenderTransformOrigin="50%,50%">
+                <Grid>
+                    <!-- GYMLO LOGO WATERMARK BACKGROUND -->
+                    <Image Source="/Assets/Image/GymloLogo.png"
+                           Opacity="0.16"
+                           Width="500"
+                           Height="280"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False"/>
+
+                    <StackPanel Spacing="10">
+                        <!-- DRAG HANDLE & RESIZE CONTROLS TOOLBAR -->
+                        <Border x:Name="KeypadDragHandle"
+                                Background="#1A331C"
+                                BorderBrush="#2F5C24"
+                                BorderThickness="1.5"
+                                CornerRadius="14"
+                                Padding="16,8"
+                                Cursor="SizeAll">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                    <TextBlock Text="⣿⣿" FontSize="20" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="KeypadDragPromptText"
+                                               Text="HOLD &amp; DRAG TO MOVE ANYWHERE"
+                                               FontSize="15" FontWeight="Bold"
+                                               LetterSpacing="1.2"
+                                               Foreground="#A3FF00"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- KEYPAD RESIZE SHORTCUTS -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <TextBlock Text="SIZE:" FontSize="14" FontWeight="Bold" Foreground="#A3FF00" VerticalAlignment="Center"/>
+                                    <Button Content="75%" Classes="stockKeypadNav" Width="64" Height="38" FontSize="14" FontWeight="Bold" Click="KeypadScale_Click" Tag="0.75"/>
+                                    <Button Content="88%" Classes="stockKeypadNav" Width="64" Height="38" FontSize="14" FontWeight="Bold" Click="KeypadScale_Click" Tag="0.88"/>
+                                    <Button Content="100%" Classes="stockKeypadNav" Width="72" Height="38" FontSize="14" FontWeight="Bold" Click="KeypadScale_Click" Tag="1.0"/>
+                                </StackPanel>
+
+                                <!-- RESET POSITION & SIZE BUTTON -->
+                                <Button x:Name="ResetPositionButton"
+                                        Grid.Column="3"
+                                        Classes="stockKeypadNav"
+                                        Width="100" Height="38"
+                                        FontSize="14" FontWeight="Bold"
+                                        Content="↺ RESET"
+                                        Click="KeypadResetPosition_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- ACTIVE FIELD INDICATOR & FIELD SWITCHER -->
+                        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="EDIT:"
+                                           FontSize="19" FontWeight="Bold"
+                                           Foreground="#A3FF00"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ActiveFieldLabel"
+                                           Text="Canister 1_milk"
+                                           FontSize="19" FontWeight="Black"
+                                           Foreground="#FFFFFF"
+                                           MaxWidth="420"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Button x:Name="PrevFieldButton"
+                                    Grid.Column="1"
+                                    Classes="stockKeypadNav"
+                                    Width="84" Height="50"
+                                    Margin="0,0,8,0"
+                                    Content="◀"
+                                    Click="PrevField_Click"/>
+
+                            <Button x:Name="NextFieldButton"
+                                    Grid.Column="2"
+                                    Classes="stockKeypadNav"
+                                    Width="84" Height="50"
+                                    Margin="0,0,8,0"
+                                    Content="▶"
+                                    Click="NextField_Click"/>
+
+                            <Button x:Name="ClearFieldButton"
+                                    Grid.Column="3"
+                                    Classes="stockKeypadAction"
+                                    Width="88" Height="50"
+                                    Margin="0,0,8,0"
+                                    Content="CLR"
+                                    Click="KeypadClear_Click"/>
+
+                            <Button x:Name="KeypadHideButton"
+                                    Grid.Column="4"
+                                    Classes="stockKeypadNav"
+                                    Width="90" Height="50"
+                                    Content="HIDE ▾"
+                                    Click="KeypadHide_Click"/>
+                        </Grid>
+
+                        <!-- QUICK ADJUST SHORTCUTS -->
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Classes="stockKeypadNav" Height="50" FontSize="19" Content="+1" Click="QuickAdd_Click" Tag="1"/>
+                            <Button Grid.Column="1" Classes="stockKeypadNav" Height="50" FontSize="19" Content="+5" Click="QuickAdd_Click" Tag="5"/>
+                            <Button Grid.Column="2" Classes="stockKeypadNav" Height="50" FontSize="19" Content="+10" Click="QuickAdd_Click" Tag="10"/>
+                            <Button Grid.Column="3" Classes="stockKeypadNav" Height="50" FontSize="19" Content="ZERO" Click="QuickZero_Click"/>
+                        </Grid>
+
+                        <!-- NUMERIC KEYPAD -->
+                        <Grid RowDefinitions="*,*,*,*"
+                              ColumnDefinitions="*,*,*"
+                              RowSpacing="10"
+                              ColumnSpacing="14">
+                            <Button Grid.Row="0" Grid.Column="0" Content="1" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="1"/>
+                            <Button Grid.Row="0" Grid.Column="1" Content="2" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="2"/>
+                            <Button Grid.Row="0" Grid.Column="2" Content="3" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="3"/>
+
+                            <Button Grid.Row="1" Grid.Column="0" Content="4" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="4"/>
+                            <Button Grid.Row="1" Grid.Column="1" Content="5" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="5"/>
+                            <Button Grid.Row="1" Grid.Column="2" Content="6" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="6"/>
+
+                            <Button Grid.Row="2" Grid.Column="0" Content="7" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="7"/>
+                            <Button Grid.Row="2" Grid.Column="1" Content="8" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="8"/>
+                            <Button Grid.Row="2" Grid.Column="2" Content="9" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="9"/>
+
+                            <Button Grid.Row="3" Grid.Column="0" Content="NEXT ❯" Classes="stockKeypadNav" Click="NextField_Click"/>
+                            <Button Grid.Row="3" Grid.Column="1" Content="0" Classes="stockKeypadDigit" Click="KeypadDigit_Click" Tag="0"/>
+                            <Button Grid.Row="3" Grid.Column="2" Content="⌫" Classes="stockKeypadAction" Click="KeypadBackspace_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bottom: status + buttons -->
+            <StackPanel Grid.Row="2" Margin="60,10,60,24" Spacing="10">
+
+                <TextBlock x:Name="StatusText"
+                           Text=""
+                           FontSize="22" FontWeight="Bold"
+                           LetterSpacing="2"
+                           Foreground="#A3FF00"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <Button x:Name="SaveStockButton"
+                            Grid.Column="0"
+                            Classes="save"
+                            Content="SAVE STOCK"
+                            Height="64"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            FontSize="24" FontWeight="Bold"
+                            Padding="0"/>
+
+                    <Button x:Name="BackButton"
+                            Grid.Column="1"
+                            Classes="back"
+                            Content="BACK"
+                            Height="64"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            FontSize="24" FontWeight="Bold"
+                            Padding="0"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</UserControl>

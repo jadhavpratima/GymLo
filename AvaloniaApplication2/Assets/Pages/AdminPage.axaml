@@ -1,0 +1,309 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1080"
+             d:DesignHeight="1920"
+             x:Class="AvaloniaApplication2.Assets.Pages.AdminPage"
+             Background="#000000">
+
+    <UserControl.Styles>
+
+        <!-- One style for every row button: rounded tile + round lime arrow -->
+        <Style Selector="Button.row">
+            <Setter Property="Height" Value="108"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="#111711"/>
+            <Setter Property="BorderBrush" Value="#35442A"/>
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="Foreground" Value="#F2F5EF"/>
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="34">
+                        <Grid ColumnDefinitions="*,Auto" Margin="40,0,28,0">
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       LetterSpacing="4"
+                                       VerticalAlignment="Center"/>
+                            <Border Grid.Column="1"
+                                    Width="70" Height="70"
+                                    CornerRadius="35"
+                                    Background="#A3FF00"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="→"
+                                           FontSize="38"
+                                           Foreground="#080A08"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,-3,0,0"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- Small press feedback -->
+        <Style Selector="Button.row:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.98)"/>
+        </Style>
+
+        <!-- EXIT is dark -->
+        <Style Selector="Button.row.dark">
+            <Setter Property="Background" Value="#0F1A10"/>
+            <Setter Property="BorderBrush" Value="#0F1A10"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+
+        <!-- CLOSE PROGRAM / EXIT APP is red alert -->
+        <Style Selector="Button.row.danger">
+            <Setter Property="Background" Value="#220B0B"/>
+            <Setter Property="BorderBrush" Value="#FF4D4D"/>
+            <Setter Property="BorderThickness" Value="3"/>
+            <Setter Property="Foreground" Value="#FF4D4D"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="40">
+                        <Grid ColumnDefinitions="*,Auto" Margin="44,0,32,0">
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       FontWeight="{TemplateBinding FontWeight}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       LetterSpacing="4"
+                                       VerticalAlignment="Center"/>
+                            <Border Grid.Column="1"
+                                    Width="84" Height="84"
+                                    CornerRadius="42"
+                                    Background="#FF3B30"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="⏻"
+                                           FontSize="40"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Margin="0,-2,0,0"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- CONFIRM YES BUTTON (solid red) -->
+        <Style Selector="Button.confirmYesButton">
+            <Setter Property="Background" Value="#FF3B30"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF3B30"/>
+            <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+        </Style>
+
+        <Style Selector="Button.confirmYesButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#E02D22"/>
+            <Setter Property="BorderBrush" Value="#E02D22"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="Button.confirmYesButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.97)"/>
+        </Style>
+
+        <!-- CONFIRM NO BUTTON (dark with green outline) -->
+        <Style Selector="Button.confirmNoButton">
+            <Setter Property="Background" Value="#181818"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="RenderTransformOrigin" Value="50%,50%"/>
+        </Style>
+
+        <Style Selector="Button.confirmNoButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#261308"/>
+            <Setter Property="BorderBrush" Value="#A3FF00"/>
+            <Setter Property="Foreground" Value="#A3FF00"/>
+        </Style>
+
+        <Style Selector="Button.confirmNoButton:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.97)"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Portrait design panel (1080 x 1920) -->
+    <Viewbox Stretch="Fill">
+        <Grid Width="1080" Height="1920">
+            <!-- Main Admin UI -->
+            <Grid Width="1080" Height="1920" Background="#080A08">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Heading -->
+                <StackPanel Grid.Row="0" Margin="60,50,60,20">
+                    <TextBlock Text="GYMLO / ADMINISTRATION"
+                               FontSize="22" FontWeight="Bold"
+                               LetterSpacing="5"
+                               Foreground="#A3FF00"
+                               Margin="0,0,0,14"/>
+
+                    <TextBlock Text="ADMIN"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="80" FontWeight="Black"
+                               Foreground="#F2F5EF"/>
+
+                    <TextBlock Text="SETTINGS"
+                               FontFamily="Arial Black, Arial"
+                               FontSize="80" FontWeight="Black"
+                               Foreground="#A3FF00"
+                               Margin="0,-12,0,0"/>
+
+                    <TextBlock Text="Manage payment, stock, drinks and machine setup."
+                               FontSize="24"
+                               Foreground="#B8C2B0"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- Settings buttons -->
+                <StackPanel Grid.Row="1" Margin="60,0,60,0" Spacing="14">
+                    <Button x:Name="PaymentSettingsButton" Classes="row" Content="PAYMENT SETTINGS"/>
+                    <Button x:Name="MilkSettingsButton"    Classes="row" Content="MILK SETTINGS"/>
+                    <Button x:Name="AvailableStockButton"  Classes="row" Content="AVAILABLE STOCK"/>
+                    <Button x:Name="DrinkSettingsButton"   Classes="row" Content="DRINK SETTINGS"/>
+                    <Button x:Name="CalibrationButton"     Classes="row" Content="CALIBRATION"/>
+                    <Button x:Name="VMMSettingsButton"     Classes="row" Content="VMM SETTINGS"/>
+                    <Button x:Name="ChangePasswordButton"  Classes="row" Content="CHANGE PASSWORD"/>
+                </StackPanel>
+
+                <!-- Bottom: EXIT + CLOSE PROGRAM + footer -->
+                <StackPanel Grid.Row="2" Margin="60,14,60,36" Spacing="14">
+                    <Button x:Name="ExitButton" Classes="row dark" Content="BACK TO HOME"/>
+                    <Button x:Name="ExitAppButton" Classes="row danger" Content="CLOSE PROGRAM"/>
+
+                    <TextBlock Text="GYMLO  |  ADMINISTRATION"
+                               FontSize="18" FontWeight="Bold"
+                               LetterSpacing="3"
+                               Foreground="#B8C2B0"
+                               Opacity="0.7"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ========================================================= -->
+            <!-- EXIT CONFIRMATION POPUP OVERLAY                           -->
+            <!-- ========================================================= -->
+            <Border x:Name="ExitConfirmOverlay"
+                    Width="1080"
+                    Height="1920"
+                    Background="#E6000000"
+                    IsVisible="False">
+
+                <Border Width="840"
+                        Padding="48,46,48,46"
+                        Background="#0F0F0F"
+                        BorderBrush="#FF3B30"
+                        BorderThickness="2.5"
+                        CornerRadius="24"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        BoxShadow="0 0 50 0 #55FF3B30">
+
+                    <StackPanel Spacing="24" HorizontalAlignment="Center">
+
+                        <!-- BRAND -->
+                        <TextBlock Text="GYMLO"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   LetterSpacing="4"
+                                   Foreground="#A3FF00"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"/>
+
+                        <!-- POWER / EXIT ICON -->
+                        <Border Width="110"
+                                Height="110"
+                                CornerRadius="55"
+                                Background="#22FF3B30"
+                                BorderBrush="#FF3B30"
+                                BorderThickness="3"
+                                HorizontalAlignment="Center">
+                            <TextBlock Text="⏻"
+                                       FontFamily="Cascadia Mono"
+                                       FontSize="56"
+                                       Foreground="#FF3B30"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- TITLE -->
+                        <TextBlock Text="CLOSE PROGRAM?"
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="32"
+                                   FontWeight="Black"
+                                   LetterSpacing="3"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"/>
+
+                        <!-- MESSAGE -->
+                        <TextBlock Text="Are you sure you want to close and exit the application? The kiosk interface will terminate."
+                                   FontFamily="Cascadia Mono"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#CCCCCC"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   MaxWidth="720"/>
+
+                        <!-- BUTTONS: YES & NO -->
+                        <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center" Margin="0,16,0,0">
+                            <!-- NO / CANCEL -->
+                            <Button x:Name="ConfirmExitNoButton"
+                                    Classes="confirmNoButton"
+                                    Width="330"
+                                    Height="80"
+                                    Content="CANCEL"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="20"
+                                    FontWeight="Bold"
+                                    LetterSpacing="2"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    CornerRadius="16"/>
+
+                            <!-- YES / EXIT -->
+                            <Button x:Name="ConfirmExitYesButton"
+                                    Classes="confirmYesButton"
+                                    Width="330"
+                                    Height="80"
+                                    Content="CLOSE PROGRAM"
+                                    FontFamily="Cascadia Mono"
+                                    FontSize="20"
+                                    FontWeight="Black"
+                                    LetterSpacing="2"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    CornerRadius="16"/>
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Border>
+        </Grid>
+    </Viewbox>
+</UserControl>
